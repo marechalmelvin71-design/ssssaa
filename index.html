@@ -1,0 +1,1755 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GOLDENS BARBEARIA — Estilo Editorial & Alta Performance</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Inter:wght@300;400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            obsidian: '#070708',
+            charcoal: '#0E0E10',
+            surface: '#151518',
+            ice: '#E8E8E8',
+            mutedIce: '#B5B5B8',
+            gold: '#9C8D5C',
+            goldLight: '#B8A874',
+          },
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            serif: ['Cormorant Garamond', 'serif'],
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    /* Custom editorial styling & subtle glass/gold accents */
+    body {
+      background-color: #070708;
+      color: #E8E8E8;
+      font-family: 'Inter', sans-serif;
+      overflow-x: hidden;
+    }
+
+    .gold-border-subtle {
+      border-color: rgba(156, 141, 92, 0.28);
+    }
+
+    .hero-overlay {
+      background: linear-gradient(
+        90deg,
+        rgba(7, 7, 8, 0.92) 0%,
+        rgba(7, 7, 8, 0.72) 55%,
+        rgba(7, 7, 8, 0.52) 100%
+      );
+    }
+
+    .hero-video-frame {
+      box-shadow: 0 24px 70px rgba(0, 0, 0, 0.75), 0 0 0 1px rgba(156, 141, 92, 0.35);
+    }
+
+    .photo-placeholder {
+      transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1), filter 0.45s ease;
+    }
+
+    .photo-card:hover .photo-placeholder {
+      transform: scale(1.04);
+    }
+
+    /* Estilo de aba ativa e transições suaves entre telas */
+    .tab-btn.is-active {
+      color: #9C8D5C;
+      border-bottom-color: #9C8D5C;
+    }
+
+    .screen-panel {
+      animation: fadeScreen 0.28s ease;
+    }
+
+    @keyframes fadeScreen {
+      from {
+        opacity: 0;
+        transform: translateY(6px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* Faixa rolante contínua (marquee) */
+    @keyframes marqueeScroll {
+      0% {
+        transform: translateX(0%);
+      }
+      100% {
+        transform: translateX(-50%);
+      }
+    }
+
+    .marquee-track {
+      display: flex;
+      width: max-content;
+      animation: marqueeScroll 24s linear infinite;
+    }
+
+    .marquee-track:hover {
+      animation-play-state: paused;
+    }
+
+    /* Grade responsiva para os 5 cartões numerados evitando quebra letra por letra */
+    .process-steps-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 1.25rem;
+      width: 100%;
+    }
+
+    .process-step-card {
+      min-width: 0;
+      word-break: normal;
+      overflow-wrap: break-word;
+      hyphens: none;
+    }
+  </style>
+</head>
+<body class="bg-obsidian text-ice antialiased selection:bg-gold selection:text-obsidian">
+
+  <!-- =========================================================
+       CABEÇALHO FIXO DE NAVEGAÇÃO POR TELAS / ABAS
+       ========================================================= -->
+  <header id="top" class="fixed top-0 inset-x-0 z-50 bg-obsidian/95 backdrop-blur-md border-b gold-border-subtle">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between gap-3">
+      <!-- Marca (retorna para Início) -->
+      <button
+        type="button"
+        data-tab-target="inicio"
+        class="tab-trigger flex flex-col leading-none text-left group cursor-pointer"
+      >
+        <span class="font-serif text-xl sm:text-2xl font-bold tracking-[0.18em] text-ice group-hover:text-gold transition-colors">
+          GOLDENS
+        </span>
+        <span class="text-[10px] tracking-[0.35em] uppercase text-gold mt-1">
+          BARBEARIA
+        </span>
+      </button>
+
+      <!-- Abas de Navegação (Desktop) -->
+      <nav aria-label="Navegação por abas" class="hidden lg:flex items-center gap-6 text-xs uppercase tracking-[0.16em] text-mutedIce">
+        <button type="button" data-tab-target="inicio" data-scroll-id="" class="tab-btn tab-trigger is-active py-2 border-b-2 border-transparent hover:text-gold transition-colors cursor-pointer">
+          Início
+        </button>
+        <button type="button" data-tab-target="conceito" data-scroll-id="sec-conceito-topo" class="tab-btn tab-trigger py-2 border-b-2 border-transparent hover:text-gold transition-colors cursor-pointer">
+          Conceito
+        </button>
+        <button type="button" data-tab-target="conceito" data-scroll-id="sec-servicos" class="tab-btn tab-trigger py-2 border-b-2 border-transparent hover:text-gold transition-colors cursor-pointer">
+          Serviços
+        </button>
+        <button type="button" data-tab-target="conceito" data-scroll-id="sec-galeria" class="tab-btn tab-trigger py-2 border-b-2 border-transparent hover:text-gold transition-colors cursor-pointer">
+          Galeria
+        </button>
+        <button type="button" data-tab-target="conceito" data-scroll-id="sec-agendar" class="tab-btn tab-trigger py-2 border-b-2 border-transparent hover:text-gold transition-colors cursor-pointer">
+          Agendar
+        </button>
+        <button type="button" data-tab-target="conceito" data-scroll-id="sec-localizacao" class="tab-btn tab-trigger py-2 border-b-2 border-transparent hover:text-gold transition-colors cursor-pointer">
+          Localização
+        </button>
+      </nav>
+
+      <!-- Ações Rápidas: WhatsApp + Menu Mobile -->
+      <div class="flex items-center gap-2.5 sm:gap-3">
+        <a
+          href="https://wa.me/551155395678?text=Ol%C3%A1!%20Vim%20pelo%20site%20da%20GOLDENS%20BARBEARIA%20e%20quero%20agendar%20um%20hor%C3%A1rio."
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="WhatsApp +55 (11) 5539-5678 — Vim pelo site da GOLDENS BARBEARIA e quero agendar"
+          class="hidden sm:inline-flex items-center gap-2 px-3.5 py-2 rounded-lg border border-gold/50 bg-charcoal/80 text-gold hover:bg-gold hover:text-obsidian text-[11px] font-medium tracking-[0.06em] whitespace-nowrap transition-all"
+        >
+          <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z" />
+            <path d="M9.5 8.5c.2-.4.5-.4.8-.4h.6c.2 0 .4.1.5.3l.7 1.6c.1.2.1.4 0 .6l-.4.5c-.1.1-.1.3 0 .5.3.6.9 1.3 1.6 1.8.2.1.4.1.5 0l.5-.4c.2-.1.4-.1.6 0l1.5.7c.2.1.3.3.3.5 0 .4-.2 1-.6 1.2-.4.2-1 .2-1.8 0-1.6-.5-3.6-2.2-4.6-4.1-.4-.8-.3-1.5 0-2z" />
+          </svg>
+          <span>+55 (11) 5539-5678</span>
+        </a>
+
+        <button
+          type="button"
+          data-tab-target="conceito"
+          data-scroll-id="sec-agendar"
+          class="tab-trigger px-4 py-2.5 rounded-lg bg-ice text-obsidian hover:bg-gold hover:text-ice text-xs font-semibold uppercase tracking-[0.14em] whitespace-nowrap transition-all duration-300 cursor-pointer"
+        >
+          Montar Reserva
+        </button>
+
+        <button
+          id="mobile-menu-btn"
+          type="button"
+          aria-label="Abrir menu"
+          aria-expanded="false"
+          class="lg:hidden p-2.5 rounded-lg border gold-border-subtle text-ice hover:border-gold hover:text-gold transition-colors"
+        >
+          <svg id="icon-hamburger" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 7h16M4 12h16M4 17h16" />
+          </svg>
+          <svg id="icon-close" class="w-5 h-5 hidden" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Menu Mobile por Abas -->
+    <div id="mobile-menu" class="hidden lg:hidden bg-charcoal border-t gold-border-subtle px-4 py-5 space-y-2">
+      <button type="button" data-tab-target="inicio" data-scroll-id="" class="tab-trigger mobile-nav-link block w-full text-left py-2.5 px-3 rounded-lg text-sm uppercase tracking-[0.16em] text-ice hover:bg-obsidian hover:text-gold">Início</button>
+      <button type="button" data-tab-target="conceito" data-scroll-id="sec-conceito-topo" class="tab-trigger mobile-nav-link block w-full text-left py-2.5 px-3 rounded-lg text-sm uppercase tracking-[0.16em] text-ice hover:bg-obsidian hover:text-gold">Conceito</button>
+      <button type="button" data-tab-target="conceito" data-scroll-id="sec-servicos" class="tab-trigger mobile-nav-link block w-full text-left py-2.5 px-3 rounded-lg text-sm uppercase tracking-[0.16em] text-ice hover:bg-obsidian hover:text-gold">Serviços</button>
+      <button type="button" data-tab-target="conceito" data-scroll-id="sec-galeria" class="tab-trigger mobile-nav-link block w-full text-left py-2.5 px-3 rounded-lg text-sm uppercase tracking-[0.16em] text-ice hover:bg-obsidian hover:text-gold">Galeria</button>
+      <button type="button" data-tab-target="conceito" data-scroll-id="sec-agendar" class="tab-trigger mobile-nav-link block w-full text-left py-2.5 px-3 rounded-lg text-sm uppercase tracking-[0.16em] text-ice hover:bg-obsidian hover:text-gold">Agendar</button>
+      <button type="button" data-tab-target="conceito" data-scroll-id="sec-localizacao" class="tab-trigger mobile-nav-link block w-full text-left py-2.5 px-3 rounded-lg text-sm uppercase tracking-[0.16em] text-ice hover:bg-obsidian hover:text-gold">Localização</button>
+      <a
+        href="https://wa.me/551155395678?text=Ol%C3%A1!%20Vim%20pelo%20site%20da%20GOLDENS%20BARBEARIA%20e%20quero%20agendar%20um%20hor%C3%A1rio."
+        target="_blank"
+        rel="noopener noreferrer"
+        class="flex items-center justify-center gap-2 w-full mt-2 py-2.5 px-4 rounded-lg bg-gold text-obsidian font-semibold text-xs uppercase tracking-[0.12em]"
+      >
+        <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z" />
+          <path d="M9.5 8.5c.2-.4.5-.4.8-.4h.6c.2 0 .4.1.5.3l.7 1.6c.1.2.1.4 0 .6l-.4.5c-.1.1-.1.3 0 .5.3.6.9 1.3 1.6 1.8.2.1.4.1.5 0l.5-.4c.2-.1.4-.1.6 0l1.5.7c.2.1.3.3.3.5 0 .4-.2 1-.6 1.2-.4.2-1 .2-1.8 0-1.6-.5-3.6-2.2-4.6-4.1-.4-.8-.3-1.5 0-2z" />
+        </svg>
+        <span>+55 (11) 5539-5678</span>
+      </a>
+    </div>
+  </header>
+
+  <main class="pt-20 min-h-[82vh]">
+    <!-- =========================================================
+         TELA 1 — INÍCIO (HERO + BARRA RETANGULAR ALINHADA + MAPA + UNIDADE JARDINS 9 FOTOS + ENCERRAMENTO)
+         ========================================================= -->
+    <section id="screen-inicio" data-screen="inicio" class="screen-panel bg-obsidian">
+      <!-- Hero Principal com Imagem de Fachada em Fundo e Sobreposição Escura -->
+      <div class="relative min-h-[76vh] flex items-center overflow-hidden bg-[#070708]">
+        <img
+          src="https://i.imgur.com/qCW6ztQ.jpeg"
+          alt="Fachada da GOLDENS BARBEARIA"
+          onerror="this.onerror=null;this.src='https://placehold.co/1600x900/070708/9C8D5C?text=GOLDENS+BARBEARIA+FACHADA+11+5539-5678';"
+          aria-hidden="true"
+          class="absolute inset-0 w-full h-full object-cover object-center pointer-events-none"
+        />
+        <div
+          aria-hidden="true"
+          class="hero-overlay absolute inset-0 pointer-events-none"
+        ></div>
+
+        <div class="relative z-10 max-w-7xl mx-auto w-full px-4 sm:px-6 lg:px-8 py-14 sm:py-20">
+          <div class="max-w-3xl space-y-6">
+            <p class="text-xs uppercase tracking-[0.26em] text-gold font-medium">
+              GOLDENS BARBEARIA • INÍCIO
+            </p>
+
+            <h1 class="font-serif text-4xl sm:text-6xl lg:text-7xl font-semibold tracking-tight leading-[1.04] text-ice">
+              Sua experiência na <span class="italic font-normal text-gold">Gold</span> começa aqui
+            </h1>
+
+            <p class="text-sm sm:text-base text-ice/85 leading-relaxed max-w-xl">
+              Corte, barba, combo e prótese capilar em um ambiente preto, branco gelo e dourado envelhecido.
+            </p>
+
+            <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3.5 pt-2">
+              <a
+                href="https://wa.me/551155395678?text=Ol%C3%A1!%20Vim%20pelo%20site%20da%20GOLDENS%20BARBEARIA%20e%20quero%20agendar%20um%20hor%C3%A1rio."
+                target="_blank"
+                rel="noopener noreferrer"
+                class="inline-flex items-center justify-center gap-2.5 px-6 py-4 rounded-lg bg-gold hover:bg-goldLight text-obsidian font-semibold text-xs sm:text-sm uppercase tracking-[0.12em] whitespace-nowrap transition-all duration-300 shadow-lg"
+              >
+                <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z" />
+                  <path d="M9.5 8.5c.2-.4.5-.4.8-.4h.6c.2 0 .4.1.5.3l.7 1.6c.1.2.1.4 0 .6l-.4.5c-.1.1-.1.3 0 .5.3.6.9 1.3 1.6 1.8.2.1.4.1.5 0l.5-.4c.2-.1.4-.1.6 0l1.5.7c.2.1.3.3.3.5 0 .4-.2 1-.6 1.2-.4.2-1 .2-1.8 0-1.6-.5-3.6-2.2-4.6-4.1-.4-.8-.3-1.5 0-2z" />
+                </svg>
+                <span>+55 (11) 5539-5678</span>
+              </a>
+
+              <button
+                type="button"
+                data-tab-target="conceito"
+                data-scroll-id="sec-agendar"
+                class="tab-trigger inline-flex items-center justify-center gap-2 px-6 py-4 rounded-lg bg-ice text-obsidian hover:bg-ice/90 text-xs sm:text-sm font-semibold uppercase tracking-[0.14em] transition-all duration-300 cursor-pointer"
+              >
+                Montar reserva
+              </button>
+            </div>
+
+            <div class="pt-2">
+              <button
+                type="button"
+                data-tab-target="conceito"
+                data-scroll-id="sec-conceito-topo"
+                class="tab-trigger inline-flex items-center gap-2 text-xs uppercase tracking-[0.2em] text-mutedIce hover:text-gold transition-colors cursor-pointer"
+              >
+                <span>Acessar O Conceito (Serviços, Galeria, Agendar e Localização)</span>
+                <span aria-hidden="true">→</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Barra Horizontal em Linha Reta (Formato Retangular): Horários, Endereço, Contato e Destaque -->
+      <div class="bg-[#070708] border-y gold-border-subtle overflow-x-auto">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div class="grid grid-cols-4 min-w-[780px] divide-x divide-[#9C8D5C]/25">
+            <div class="py-5 pr-5">
+              <p class="text-[10px] uppercase tracking-[0.22em] text-gold font-semibold mb-1.5">HORÁRIOS</p>
+              <p class="text-xs text-ice font-medium">Seg a Sáb: 09h às 20h</p>
+              <p class="text-[11px] text-mutedIce mt-0.5">Domingo: Fechado</p>
+            </div>
+
+            <div class="py-5 px-5">
+              <p class="text-[10px] uppercase tracking-[0.22em] text-gold font-semibold mb-1.5">ENDEREÇO</p>
+              <p class="text-xs text-ice font-medium">Unidade Jardins — São Paulo, SP</p>
+              <a href="https://maps.app.goo.gl/niq9HfQhNmcgAPxT7" target="_blank" rel="noopener noreferrer" class="inline-block text-[11px] text-gold hover:underline mt-0.5">
+                Abrir no Google Maps →
+              </a>
+            </div>
+
+            <div class="py-5 px-5">
+              <p class="text-[10px] uppercase tracking-[0.22em] text-gold font-semibold mb-1.5">CONTATO</p>
+              <a
+                href="https://wa.me/551155395678?text=Ol%C3%A1!%20Vim%20pelo%20site%20da%20GOLDENS%20BARBEARIA%20e%20quero%20agendar%20um%20hor%C3%A1rio."
+                target="_blank"
+                rel="noopener noreferrer"
+                class="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg border border-gold/40 bg-charcoal text-xs text-gold hover:bg-gold hover:text-obsidian transition-colors"
+              >
+                <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z" />
+                  <path d="M9.5 8.5c.2-.4.5-.4.8-.4h.6c.2 0 .4.1.5.3l.7 1.6c.1.2.1.4 0 .6l-.4.5c-.1.1-.1.3 0 .5.3.6.9 1.3 1.6 1.8.2.1.4.1.5 0l.5-.4c.2-.1.4-.1.6 0l1.5.7c.2.1.3.3.3.5 0 .4-.2 1-.6 1.2-.4.2-1 .2-1.8 0-1.6-.5-3.6-2.2-4.6-4.1-.4-.8-.3-1.5 0-2z" />
+                </svg>
+                <span>+55 (11) 5539-5678</span>
+              </a>
+            </div>
+
+            <div class="py-5 pl-5">
+              <p class="text-[10px] uppercase tracking-[0.22em] text-gold font-semibold mb-1.5">DESTAQUE</p>
+              <p class="text-xs text-ice font-medium">Corte, Barba, Combo &amp; Prótese Capilar</p>
+              <p class="text-[11px] text-mutedIce mt-0.5">Atendimento com hora marcada</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Mapa na Aba Início -->
+      <div class="bg-charcoal border-b gold-border-subtle py-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-5">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div>
+              <p class="text-xs uppercase tracking-[0.22em] text-gold">MAPA • UNIDADE JARDIM</p>
+              <h2 class="font-serif text-2xl sm:text-4xl text-ice">Localização <span class="italic font-normal text-gold">GOLDENS BARBEARIA</span></h2>
+            </div>
+            <a
+              href="https://maps.app.goo.gl/niq9HfQhNmcgAPxT7"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="px-5 py-2.5 rounded-lg bg-gold text-obsidian hover:bg-goldLight text-xs font-semibold uppercase tracking-[0.15em] self-start sm:self-auto"
+            >
+              Ver Rota no Google Maps
+            </a>
+          </div>
+
+          <div class="rounded-2xl overflow-hidden border gold-border-subtle bg-obsidian h-72 sm:h-80">
+            <iframe
+              title="Mapa Unidade Jardim Goldens Barbearia"
+              src="https://maps.google.com/maps?q=-23.5673,-46.6689&z=15&output=embed"
+              class="w-full h-full border-0 grayscale contrast-110"
+              loading="lazy"
+              referrerpolicy="no-referrer-when-downgrade"
+            ></iframe>
+          </div>
+        </div>
+      </div>
+
+      <!-- Unidade Jardim — 9 Fotos na Aba Início -->
+      <div class="bg-obsidian py-14 border-b gold-border-subtle">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
+          <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+          <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3">
+            <!-- Slot 01: Fachada / Arquitetura Externa (Vertical Esquerda - 2 linhas no desktop) -->
+            <button type="button" data-lightbox-src="https://i.imgur.com/hFPTfdP.jpeg" data-lightbox-caption="Unidade Jardim — Foto 01 (hFPTfdP)" class="lightbox-trigger photo-card col-span-2 md:col-span-1 lg:col-start-1 lg:row-start-1 lg:row-span-2 h-60 sm:h-72 lg:h-full min-h-[280px] rounded-xl overflow-hidden border gold-border-subtle bg-charcoal cursor-pointer">
+              <img src="https://i.imgur.com/hFPTfdP.jpeg" alt="Unidade Jardim fachada e arquitetura externa" onerror="this.onerror=null;this.src='https://placehold.co/1200x900/0E0E10/9C8D5C?text=GOLDENS+BARBEARIA';" class="photo-placeholder w-full h-full object-cover" />
+            </button>
+            <!-- Slot 02: Corte Masculino / Técnica -->
+            <button type="button" data-lightbox-src="https://i.imgur.com/DiiTPy2.jpeg" data-lightbox-caption="Unidade Jardim — Foto 02 (DiiTPy2)" class="lightbox-trigger photo-card lg:col-start-2 lg:row-start-1 h-40 sm:h-44 lg:h-48 rounded-xl overflow-hidden border gold-border-subtle bg-charcoal cursor-pointer">
+              <img src="https://i.imgur.com/DiiTPy2.jpeg" alt="Unidade Jardim corte masculino e técnica" onerror="this.onerror=null;this.src='https://placehold.co/1200x900/0E0E10/9C8D5C?text=GOLDENS+BARBEARIA';" class="photo-placeholder w-full h-full object-cover" />
+            </button>
+            <!-- Slot 03: Ritual de Barba / Toalha Quente -->
+            <button type="button" data-lightbox-src="https://i.imgur.com/Gz9NvS9.jpeg" data-lightbox-caption="Unidade Jardim — Foto 03 (Gz9NvS9)" class="lightbox-trigger photo-card lg:col-start-3 lg:row-start-1 h-40 sm:h-44 lg:h-48 rounded-xl overflow-hidden border gold-border-subtle bg-charcoal cursor-pointer">
+              <img src="https://i.imgur.com/Gz9NvS9.jpeg" alt="Unidade Jardim ritual de barba e toalha quente" onerror="this.onerror=null;this.src='https://placehold.co/1200x900/0E0E10/9C8D5C?text=GOLDENS+BARBEARIA';" class="photo-placeholder w-full h-full object-cover" />
+            </button>
+            <!-- Slot 04: Bancada / Interior -->
+            <button type="button" data-lightbox-src="https://i.imgur.com/4PJhZKq.jpeg" data-lightbox-caption="Unidade Jardim — Foto 04 (4PJhZKq)" class="lightbox-trigger photo-card lg:col-start-4 lg:row-start-1 h-40 sm:h-44 lg:h-48 rounded-xl overflow-hidden border gold-border-subtle bg-charcoal cursor-pointer">
+              <img src="https://i.imgur.com/4PJhZKq.jpeg" alt="Unidade Jardim bancada e interior" onerror="this.onerror=null;this.src='https://placehold.co/1200x900/0E0E10/9C8D5C?text=GOLDENS+BARBEARIA';" class="photo-placeholder w-full h-full object-cover" />
+            </button>
+            <!-- Slot 05: Lounge & Espera Amplo (2 colunas no centro do desktop) -->
+            <button type="button" data-lightbox-src="https://i.imgur.com/6MxA5jV.jpeg" data-lightbox-caption="Unidade Jardim — Foto 05 (6MxA5jV)" class="lightbox-trigger photo-card col-span-2 md:col-span-2 lg:col-start-2 lg:col-span-2 lg:row-start-2 h-44 sm:h-48 rounded-xl overflow-hidden border gold-border-subtle bg-charcoal cursor-pointer">
+              <img src="https://i.imgur.com/6MxA5jV.jpeg" alt="Unidade Jardim lounge e área de espera" onerror="this.onerror=null;this.src='https://placehold.co/1200x900/0E0E10/9C8D5C?text=GOLDENS+BARBEARIA';" class="photo-placeholder w-full h-full object-cover" />
+            </button>
+            <!-- Slot 06: Cadeiras & Espelhos -->
+            <button type="button" data-lightbox-src="https://i.imgur.com/1CZOBfu.jpeg" data-lightbox-caption="Unidade Jardim — Foto 06 (1CZOBfu)" class="lightbox-trigger photo-card lg:col-start-1 lg:row-start-3 h-40 sm:h-44 lg:h-48 rounded-xl overflow-hidden border gold-border-subtle bg-charcoal cursor-pointer">
+              <img src="https://i.imgur.com/1CZOBfu.jpeg" alt="Unidade Jardim cadeiras e espelhos" onerror="this.onerror=null;this.src='https://placehold.co/1200x900/0E0E10/9C8D5C?text=GOLDENS+BARBEARIA';" class="photo-placeholder w-full h-full object-cover" />
+            </button>
+            <!-- Slot 07: Cadeira & Estúdio -->
+            <button type="button" data-lightbox-src="https://i.imgur.com/adeJQRt.jpeg" data-lightbox-caption="Unidade Jardim — Foto 07 (adeJQRt)" class="lightbox-trigger photo-card lg:col-start-2 lg:row-start-3 h-40 sm:h-44 lg:h-48 rounded-xl overflow-hidden border gold-border-subtle bg-charcoal cursor-pointer">
+              <img src="https://i.imgur.com/adeJQRt.jpeg" alt="Unidade Jardim atendimento e estúdio" onerror="this.onerror=null;this.src='https://placehold.co/1200x900/0E0E10/9C8D5C?text=GOLDENS+BARBEARIA';" class="photo-placeholder w-full h-full object-cover" />
+            </button>
+            <!-- Slot 08: Estética / Skincare Facial -->
+            <button type="button" data-lightbox-src="https://i.imgur.com/47QwyEv.jpeg" data-lightbox-caption="Unidade Jardim — Foto 08 (47QwyEv)" class="lightbox-trigger photo-card lg:col-start-3 lg:row-start-3 h-40 sm:h-44 lg:h-48 rounded-xl overflow-hidden border gold-border-subtle bg-charcoal cursor-pointer">
+              <img src="https://i.imgur.com/47QwyEv.jpeg" alt="Unidade Jardim estética e tratamento facial" onerror="this.onerror=null;this.src='https://placehold.co/1200x900/0E0E10/9C8D5C?text=GOLDENS+BARBEARIA';" class="photo-placeholder w-full h-full object-cover" />
+            </button>
+            <!-- Slot 09: Ring Light / Detalhe Editorial (Vertical Direita - linhas 2 e 3 no desktop) -->
+            <button type="button" data-lightbox-src="https://i.imgur.com/pcMMJ6X.jpeg" data-lightbox-caption="Unidade Jardim — Foto 09 (pcMMJ6X)" class="lightbox-trigger photo-card col-span-2 md:col-span-1 lg:col-start-4 lg:row-start-2 lg:row-span-2 h-60 sm:h-72 lg:h-full min-h-[280px] rounded-xl overflow-hidden border gold-border-subtle bg-charcoal cursor-pointer">
+              <img src="https://i.imgur.com/pcMMJ6X.jpeg" alt="Unidade Jardim detalhe e iluminação ring light" onerror="this.onerror=null;this.src='https://placehold.co/1200x900/0E0E10/9C8D5C?text=GOLDENS+BARBEARIA';" class="photo-placeholder w-full h-full object-cover" />
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Encerramento da Aba Início: Sua experiência na unidade Jardins começa aqui. -->
+      <div class="bg-[#070708] py-16">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
+            <div class="lg:col-span-7 text-center lg:text-left space-y-6">
+              <p class="text-xs uppercase tracking-[0.24em] text-gold">GOLDENS BARBEARIA • UNIDADE JARDINS</p>
+              <h2 class="font-serif text-3xl sm:text-5xl text-ice leading-tight">
+                Sua experiência na unidade <span class="italic font-normal text-gold">Jardins</span> começa aqui.
+              </h2>
+              <p class="text-sm sm:text-base text-mutedIce leading-relaxed max-w-2xl mx-auto lg:mx-0">
+                Agende pelo WhatsApp <strong class="text-gold">+55 (11) 5539-5678</strong> ou ligue para a unidade: <strong class="text-ice">+55 (11) 5539-5678</strong>. Nossa equipe está pronta para receber você.
+              </p>
+              <div class="flex flex-col sm:flex-row items-stretch sm:items-center justify-center lg:justify-start gap-4 pt-2">
+                <a
+                  href="https://wa.me/551155395678?text=Ol%C3%A1!%20Vim%20pelo%20site%20da%20GOLDENS%20BARBEARIA%20e%20quero%20agendar%20um%20hor%C3%A1rio."
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="inline-flex items-center justify-center gap-2.5 px-7 py-4 rounded-lg bg-gold hover:bg-goldLight text-obsidian font-semibold text-xs sm:text-sm uppercase tracking-[0.12em] whitespace-nowrap transition-colors"
+                >
+                  <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z" />
+                    <path d="M9.5 8.5c.2-.4.5-.4.8-.4h.6c.2 0 .4.1.5.3l.7 1.6c.1.2.1.4 0 .6l-.4.5c-.1.1-.1.3 0 .5.3.6.9 1.3 1.6 1.8.2.1.4.1.5 0l.5-.4c.2-.1.4-.1.6 0l1.5.7c.2.1.3.3.3.5 0 .4-.2 1-.6 1.2-.4.2-1 .2-1.8 0-1.6-.5-3.6-2.2-4.6-4.1-.4-.8-.3-1.5 0-2z" />
+                  </svg>
+                  <span>+55 (11) 5539-5678</span>
+                </a>
+                <a
+                  href="tel:+551155395678"
+                  class="inline-flex items-center justify-center px-7 py-4 rounded-lg bg-ice hover:bg-ice/90 text-obsidian font-semibold text-xs sm:text-sm uppercase tracking-[0.15em] whitespace-nowrap transition-colors"
+                >
+                  Ligar para a unidade
+                </a>
+              </div>
+            </div>
+
+            <div class="lg:col-span-5">
+              <div class="space-y-3">
+                <div class="photo-card rounded-2xl overflow-hidden border gold-border-subtle bg-charcoal h-80 sm:h-96">
+                  <img
+                    src="https://i.imgur.com/qCW6ztQ.jpeg"
+                    alt="Fachada Real — Unidade GOLDENS BARBEARIA"
+                    onerror="this.onerror=null;this.src='https://placehold.co/900x1100/0E0E10/9C8D5C?text=FACHADA+REAL+GOLDENS+11+5539-5678';"
+                    class="photo-placeholder w-full h-full object-cover"
+                  />
+                </div>
+                <div class="p-4 rounded-xl bg-charcoal border gold-border-subtle flex items-center justify-between gap-3">
+                  <div>
+                    <p class="text-[10px] uppercase tracking-[0.22em] text-gold font-semibold">FACHADA REAL • UNIDADE JARDINS</p>
+                    <p class="text-xs text-ice mt-0.5">GOLDENS BARBEARIA • +55 (11) 5539-5678</p>
+                  </div>
+                  <a
+                    href="https://maps.app.goo.gl/niq9HfQhNmcgAPxT7"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="text-[11px] uppercase tracking-[0.14em] text-gold hover:underline shrink-0"
+                  >
+                    Maps →
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         TELA 2 — O CONCEITO (HERO COM VÍDEO DE FUNDO + MÉTRICAS + MARQUEE + (01) CONCEITO + (02) SERVIÇOS + (03) GALERIA + (05) COMO FUNCIONA + AGENDAR + LOCALIZAÇÃO)
+         ========================================================= -->
+    <section id="screen-conceito" data-screen="conceito" class="screen-panel hidden bg-obsidian">
+      <!-- Bloco Hero dentro de O Conceito com Vídeo em Fundo e Sobreposição Escura -->
+      <div id="sec-conceito-topo" class="relative min-h-[78vh] flex items-center overflow-hidden bg-[#070708] border-b gold-border-subtle">
+        <video
+          id="conceito-hero-video"
+          autoplay
+          loop
+          muted
+          playsinline
+          aria-hidden="true"
+          class="absolute inset-0 w-full h-full object-cover object-center pointer-events-none"
+        >
+          <source src="https://i.imgur.com/P9I4Oo8.mp4" type="video/mp4" />
+          <source src="video_1.mp4" type="video/mp4" />
+        </video>
+        <div
+          aria-hidden="true"
+          class="absolute inset-0 pointer-events-none"
+          style="background: linear-gradient(180deg, rgba(7,7,8,0.78) 0%, rgba(7,7,8,0.86) 55%, rgba(14,14,16,0.95) 100%);"
+        ></div>
+
+        <div class="relative z-10 max-w-7xl mx-auto w-full px-4 sm:px-6 lg:px-8 py-14 sm:py-20 space-y-10">
+          <div class="flex flex-wrap items-center justify-between gap-4">
+            <div class="flex items-center gap-3">
+              <button type="button" data-tab-target="inicio" data-scroll-id="" class="tab-trigger text-xs uppercase tracking-[0.18em] text-ice/80 hover:text-gold cursor-pointer">
+                ← Início
+              </button>
+              <span class="text-ice/40">/</span>
+              <span class="text-xs uppercase tracking-[0.22em] text-gold">O Conceito</span>
+            </div>
+
+            <!-- Atalhos internos dentro de O Conceito -->
+            <div class="flex flex-wrap items-center gap-2 text-[11px] uppercase tracking-[0.15em]">
+              <a href="#sec-servicos" class="px-3 py-1.5 rounded-lg bg-obsidian/85 border gold-border-subtle text-ice hover:border-gold hover:text-gold">Serviços</a>
+              <a href="#sec-galeria" class="px-3 py-1.5 rounded-lg bg-obsidian/85 border gold-border-subtle text-ice hover:border-gold hover:text-gold">Galeria</a>
+              <a href="#sec-agendar" class="px-3 py-1.5 rounded-lg bg-obsidian/85 border gold-border-subtle text-ice hover:border-gold hover:text-gold">Agendar</a>
+              <a href="#sec-localizacao" class="px-3 py-1.5 rounded-lg bg-obsidian/85 border gold-border-subtle text-ice hover:border-gold hover:text-gold">Localização</a>
+            </div>
+          </div>
+
+          <div class="space-y-6 max-w-3xl">
+            <p class="text-xs uppercase tracking-[0.26em] text-gold font-medium">
+              GOLDENS BARBEARIA • O CONCEITO — INÍCIO
+            </p>
+
+            <h2 class="font-serif text-4xl sm:text-6xl lg:text-7xl font-semibold text-ice leading-[1.04]">
+              Sua experiência na <span class="italic font-normal text-gold">Gold</span> começa aqui
+            </h2>
+
+            <p class="text-sm sm:text-base text-ice/85 leading-relaxed max-w-xl">
+              Corte, barba, combo e prótese capilar em um ambiente preto, branco gelo e dourado envelhecido com alta performance e precisão.
+            </p>
+
+            <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3.5 pt-1">
+              <a
+                href="https://wa.me/551155395678?text=Ol%C3%A1!%20Vim%20pelo%20site%20da%20GOLDENS%20BARBEARIA%20e%20quero%20agendar%20um%20hor%C3%A1rio."
+                target="_blank"
+                rel="noopener noreferrer"
+                class="inline-flex items-center justify-center gap-2.5 px-6 py-4 rounded-lg bg-gold hover:bg-goldLight text-obsidian font-semibold text-xs sm:text-sm uppercase tracking-[0.12em] whitespace-nowrap transition-all duration-300 shadow-lg"
+              >
+                <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z" />
+                  <path d="M9.5 8.5c.2-.4.5-.4.8-.4h.6c.2 0 .4.1.5.3l.7 1.6c.1.2.1.4 0 .6l-.4.5c-.1.1-.1.3 0 .5.3.6.9 1.3 1.6 1.8.2.1.4.1.5 0l.5-.4c.2-.1.4-.1.6 0l1.5.7c.2.1.3.3.3.5 0 .4-.2 1-.6 1.2-.4.2-1 .2-1.8 0-1.6-.5-3.6-2.2-4.6-4.1-.4-.8-.3-1.5 0-2z" />
+                </svg>
+                <span>+55 (11) 5539-5678</span>
+              </a>
+
+              <a
+                href="#sec-agendar"
+                class="inline-flex items-center justify-center gap-2 px-6 py-4 rounded-lg bg-ice hover:bg-ice/90 text-obsidian font-semibold text-xs sm:text-sm uppercase tracking-[0.14em] transition-all duration-300"
+              >
+                MONTAR RESERVA
+              </a>
+            </div>
+          </div>
+
+          <!-- Faixa de Métricas -->
+          <div class="grid grid-cols-2 lg:grid-cols-4 gap-6 pt-8 border-t gold-border-subtle">
+            <div>
+              <p class="font-serif text-3xl sm:text-4xl font-semibold text-gold">04</p>
+              <p class="text-[11px] uppercase tracking-[0.18em] text-mutedIce mt-1">ESPECIALIDADES PRINCIPAIS</p>
+            </div>
+            <div>
+              <p class="font-serif text-3xl sm:text-4xl font-semibold text-ice">R$ 90</p>
+              <p class="text-[11px] uppercase tracking-[0.18em] text-mutedIce mt-1">CORTE CABELO</p>
+            </div>
+            <div>
+              <p class="font-serif text-3xl sm:text-4xl font-semibold text-ice">R$ 140</p>
+              <p class="text-[11px] uppercase tracking-[0.18em] text-mutedIce mt-1">COMBO CABELO &amp; BARBA</p>
+            </div>
+            <div>
+              <p class="font-serif text-3xl sm:text-4xl font-semibold text-gold">100%</p>
+              <p class="text-[11px] uppercase tracking-[0.18em] text-mutedIce mt-1">ATENDIMENTO DEDICADO</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Faixa Rolante Contínua (Marquee) -->
+      <div class="bg-[#070708] border-b gold-border-subtle py-4 overflow-hidden select-none">
+        <div class="marquee-track text-xs uppercase tracking-[0.26em] text-mutedIce">
+          <div class="flex items-center gap-8 px-4">
+            <span class="text-gold">CORTE CABELO • R$ 90,00</span>
+            <span>•</span>
+            <span>BARBA • R$ 70,00</span>
+            <span>•</span>
+            <span class="text-gold">COMBO CABELO &amp; BARBA • R$ 140,00</span>
+            <span>•</span>
+            <span>PRÓTESE CAPILAR • CONSULTA</span>
+            <span>•</span>
+            <span>GOLDENS BARBEARIA</span>
+            <span>•</span>
+          </div>
+          <div class="flex items-center gap-8 px-4" aria-hidden="true">
+            <span class="text-gold">CORTE CABELO • R$ 90,00</span>
+            <span>•</span>
+            <span>BARBA • R$ 70,00</span>
+            <span>•</span>
+            <span class="text-gold">COMBO CABELO &amp; BARBA • R$ 140,00</span>
+            <span>•</span>
+            <span>PRÓTESE CAPILAR • CONSULTA</span>
+            <span>•</span>
+            <span>GOLDENS BARBEARIA</span>
+            <span>•</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- (01) O CONCEITO GOLDENS + 4 PILARES + FOTO DO ESPAÇO -->
+      <div id="sec-pilares" class="bg-obsidian border-b gold-border-subtle py-14 sm:py-20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
+          <div class="max-w-3xl space-y-3">
+            <p class="text-xs uppercase tracking-[0.24em] text-gold">(01) O CONCEITO GOLDENS</p>
+            <h3 class="font-serif text-3xl sm:text-5xl font-semibold text-ice leading-tight">
+              Precisão de barbearia, <span class="italic font-normal text-gold">presença que permanece.</span>
+            </h3>
+            <p class="text-sm sm:text-base text-mutedIce leading-relaxed">
+              Na <strong class="text-ice font-medium">GOLDENS BARBEARIA</strong>, cada detalhe — do corte de cabelo à consultoria visagista, estética facial, tratamentos capilares e depilação — é pensado para elevar sua imagem com consistência.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- (02) NOSSOS SERVIÇOS ("UM RITUAL COMPLETO, do corte à presença.") + 5 BLOCOS EDITORIAIS NUMERADOS -->
+      <div id="sec-servicos" class="bg-charcoal border-b gold-border-subtle py-14 sm:py-20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-16">
+          <div class="space-y-3">
+            <p class="text-xs uppercase tracking-[0.24em] text-gold">(02) NOSSOS SERVIÇOS</p>
+            <h3 class="font-serif text-3xl sm:text-5xl font-semibold text-ice leading-tight">
+              UM RITUAL COMPLETO, <span class="italic font-normal text-gold">do corte à presença.</span>
+            </h3>
+          </div>
+
+          <!-- BLOCO 01: 01 · Essência -> Barbearia -->
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
+            <div class="lg:col-span-5 min-w-0 space-y-6">
+              <div class="space-y-3">
+                <p class="font-serif italic text-base sm:text-lg text-gold">01 · Essência</p>
+                <h4 class="text-2xl sm:text-3xl font-bold uppercase tracking-[0.06em] text-ice break-words">
+                  Barbearia
+                </h4>
+                <p class="text-xs sm:text-sm text-mutedIce leading-relaxed">
+                  Dos cortes clássicos aos contemporâneos, do ritual de barba à finalização: técnica, atenção e o padrão premium que define a marca.
+                </p>
+                <div class="pt-1">
+                  <a
+                    href="#sec-agendar"
+                    class="inline-flex items-center gap-2 pb-1.5 border-b border-ice/40 hover:border-gold text-xs font-semibold uppercase tracking-[0.18em] text-ice hover:text-gold transition-colors"
+                  >
+                    <span>Agendar</span>
+                    <span aria-hidden="true">→</span>
+                  </a>
+                </div>
+              </div>
+
+              <figure class="space-y-2.5">
+                <div class="photo-card rounded-xl overflow-hidden border gold-border-subtle bg-obsidian aspect-[16/10]">
+                  <img
+                    src="https://i.imgur.com/adeJQRt.jpeg"
+                    alt="Barbeiro GOLDENS BARBEARIA finalizando corte masculino"
+                    onerror="this.onerror=null;this.src='https://placehold.co/1200x900/0E0E10/9C8D5C?text=GOLDENS+BARBEARIA+BARBEARIA';"
+                    class="photo-placeholder w-full h-full object-cover"
+                  />
+                </div>
+                <figcaption class="text-xs text-mutedIce">
+                  Barbeiro GOLDENS BARBEARIA finalizando corte masculino
+                </figcaption>
+              </figure>
+            </div>
+
+            <div class="lg:col-span-7 min-w-0 divide-y divide-[#9C8D5C]/25 border-y gold-border-subtle">
+              <div class="py-6 flex items-start justify-between gap-6">
+                <div class="space-y-1.5 flex-1 min-w-0">
+                  <h5 class="text-xs sm:text-sm font-bold uppercase tracking-[0.12em] text-ice break-words">
+                    Corte Masculino · 30 min
+                  </h5>
+                  <p class="text-xs sm:text-sm text-mutedIce leading-relaxed max-w-xl">
+                    Precisão, estilo e acabamento impecável para refletir a sua identidade. <span class="text-gold font-medium">Valor de referência: R$ 90,00.</span>
+                  </p>
+                  <button
+                    type="button"
+                    data-select-service="Corte Cabelo — R$ 90,00"
+                    class="add-to-booking-btn pt-1 inline-flex items-center gap-1.5 text-[11px] uppercase tracking-[0.16em] text-gold hover:text-goldLight transition-colors cursor-pointer"
+                  >
+                    <span>Selecionar na reserva →</span>
+                  </button>
+                </div>
+                <span class="font-serif italic text-lg sm:text-xl text-mutedIce/60 shrink-0 select-none">
+                  01
+                </span>
+              </div>
+
+              <div class="py-6 flex items-start justify-between gap-6">
+                <div class="space-y-1.5 flex-1 min-w-0">
+                  <h5 class="text-xs sm:text-sm font-bold uppercase tracking-[0.12em] text-ice break-words">
+                    Barba · 30 min
+                  </h5>
+                  <p class="text-xs sm:text-sm text-mutedIce leading-relaxed max-w-xl">
+                    Ritual de cuidado e conforto, com toalha quente, alinhamento e acabamento. <span class="text-gold font-medium">Valor de referência: R$ 70,00.</span>
+                  </p>
+                  <button
+                    type="button"
+                    data-select-service="Barba — R$ 70,00"
+                    class="add-to-booking-btn pt-1 inline-flex items-center gap-1.5 text-[11px] uppercase tracking-[0.16em] text-gold hover:text-goldLight transition-colors cursor-pointer"
+                  >
+                    <span>Selecionar na reserva →</span>
+                  </button>
+                </div>
+                <span class="font-serif italic text-lg sm:text-xl text-mutedIce/60 shrink-0 select-none">
+                  02
+                </span>
+              </div>
+
+              <div class="py-6 flex items-start justify-between gap-6">
+                <div class="space-y-1.5 flex-1 min-w-0">
+                  <h5 class="text-xs sm:text-sm font-bold uppercase tracking-[0.12em] text-ice break-words">
+                    Corte + Barba · 60 min
+                  </h5>
+                  <p class="text-xs sm:text-sm text-mutedIce leading-relaxed max-w-xl">
+                    A experiência completa: corte e barba alinhados em um único ritual. <span class="text-gold font-medium">Combo Cabelo &amp; Barba: R$ 140,00.</span>
+                  </p>
+                  <button
+                    type="button"
+                    data-select-service="Combo Cabelo & Barba — R$ 140,00"
+                    class="add-to-booking-btn pt-1 inline-flex items-center gap-1.5 text-[11px] uppercase tracking-[0.16em] text-gold hover:text-goldLight transition-colors cursor-pointer"
+                  >
+                    <span>Selecionar na reserva →</span>
+                  </button>
+                </div>
+                <span class="font-serif italic text-lg sm:text-xl text-mutedIce/60 shrink-0 select-none">
+                  03
+                </span>
+              </div>
+
+              <div class="py-6 flex items-start justify-between gap-6">
+                <div class="space-y-1.5 flex-1 min-w-0">
+                  <h5 class="text-xs sm:text-sm font-bold uppercase tracking-[0.12em] text-ice break-words">
+                    Acabamentos
+                  </h5>
+                  <p class="text-xs sm:text-sm text-mutedIce leading-relaxed max-w-xl">
+                    Contornos, pezinho e detalhes que mantêm o visual em dia entre um corte e outro.
+                  </p>
+                  <button
+                    type="button"
+                    data-select-service="Corte Cabelo — R$ 90,00"
+                    class="add-to-booking-btn pt-1 inline-flex items-center gap-1.5 text-[11px] uppercase tracking-[0.16em] text-gold hover:text-goldLight transition-colors cursor-pointer"
+                  >
+                    <span>Selecionar na reserva →</span>
+                  </button>
+                </div>
+                <span class="font-serif italic text-lg sm:text-xl text-mutedIce/60 shrink-0 select-none">
+                  04
+                </span>
+              </div>
+            </div>
+          </div>
+
+          <!-- BLOCO 02: 02 · Assinatura GOLDENS BARBEARIA -> Consultoria Visagista + Etapas 01 a 05 -->
+          <div class="space-y-10 pt-12 border-t gold-border-subtle">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
+              <div class="lg:col-span-5 min-w-0 space-y-6">
+                <div class="space-y-3">
+                  <p class="font-serif italic text-base sm:text-lg text-gold">02 · Assinatura GOLDENS BARBEARIA</p>
+                  <h4 class="text-2xl sm:text-3xl font-bold uppercase tracking-[0.06em] text-ice break-words">
+                    Consultoria Visagista
+                  </h4>
+                  <p class="text-xs sm:text-sm text-mutedIce leading-relaxed">
+                    Sua imagem como estratégia. Conectamos traços, personalidade e objetivos para que o seu visual trabalhe a favor da sua carreira, e não contra ela.
+                  </p>
+                  <div class="pt-1">
+                    <a
+                      href="https://wa.me/551155395678?text=Ol%C3%A1!%20Vim%20pelo%20site%20da%20GOLDENS%20BARBEARIA%20e%20quero%20agendar%20uma%20consultoria%20visagista."
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      class="inline-flex items-center gap-2 px-4 py-2 rounded-lg border border-gold/40 bg-obsidian text-xs font-semibold uppercase tracking-[0.12em] text-ice hover:border-gold hover:text-gold whitespace-nowrap transition-colors"
+                    >
+                      <svg class="w-4 h-4 text-gold shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z" />
+                        <path d="M9.5 8.5c.2-.4.5-.4.8-.4h.6c.2 0 .4.1.5.3l.7 1.6c.1.2.1.4 0 .6l-.4.5c-.1.1-.1.3 0 .5.3.6.9 1.3 1.6 1.8.2.1.4.1.5 0l.5-.4c.2-.1.4-.1.6 0l1.5.7c.2.1.3.3.3.5 0 .4-.2 1-.6 1.2-.4.2-1 .2-1.8 0-1.6-.5-3.6-2.2-4.6-4.1-.4-.8-.3-1.5 0-2z" />
+                      </svg>
+                      <span>+55 (11) 5539-5678</span>
+                    </a>
+                  </div>
+                </div>
+
+                <figure class="space-y-2.5">
+                  <div class="photo-card rounded-xl overflow-hidden border gold-border-subtle bg-obsidian aspect-[16/10]">
+                    <img
+                      src="https://i.imgur.com/UT7V9KJ.jpeg"
+                      alt="Análise facial no iPad durante a consultoria visagista GOLDENS BARBEARIA"
+                      onerror="this.onerror=null;this.src='https://placehold.co/900x600/0E0E10/9C8D5C?text=GOLDENS+BARBEARIA+VISAGISMO';"
+                      class="photo-placeholder w-full h-full object-cover"
+                    />
+                  </div>
+                  <figcaption class="text-xs text-mutedIce">
+                    Análise facial no iPad durante a consultoria visagista GOLDENS BARBEARIA
+                  </figcaption>
+                </figure>
+              </div>
+
+              <div class="lg:col-span-7 min-w-0 divide-y divide-[#9C8D5C]/25 border-y gold-border-subtle">
+                <div class="py-6 flex items-start justify-between gap-6">
+                  <div class="space-y-1.5 flex-1 min-w-0">
+                    <h5 class="text-xs sm:text-sm font-bold uppercase tracking-[0.12em] text-ice break-words">
+                      Estratégia de imagem
+                    </h5>
+                    <p class="text-xs sm:text-sm text-mutedIce leading-relaxed max-w-xl">
+                      Analisamos traços, estilo e objetivos para que o visual sustente a sua posição.
+                    </p>
+                  </div>
+                  <span class="font-serif italic text-lg sm:text-xl text-mutedIce/60 shrink-0 select-none">
+                    01
+                  </span>
+                </div>
+
+                <div class="py-6 flex items-start justify-between gap-6">
+                  <div class="space-y-1.5 flex-1 min-w-0">
+                    <h5 class="text-xs sm:text-sm font-bold uppercase tracking-[0.12em] text-ice break-words">
+                      Especialistas em alta performance
+                    </h5>
+                    <p class="text-xs sm:text-sm text-mutedIce leading-relaxed max-w-xl">
+                      Consultores focados em visagismo masculino e imagem para líderes de alto impacto.
+                    </p>
+                  </div>
+                  <span class="font-serif italic text-lg sm:text-xl text-mutedIce/60 shrink-0 select-none">
+                    02
+                  </span>
+                </div>
+
+                <div class="py-6 flex items-start justify-between gap-6">
+                  <div class="space-y-1.5 flex-1 min-w-0">
+                    <h5 class="text-xs sm:text-sm font-bold uppercase tracking-[0.12em] text-ice break-words">
+                      Personalização real
+                    </h5>
+                    <p class="text-xs sm:text-sm text-mutedIce leading-relaxed max-w-xl">
+                      Nada de fórmulas prontas: tudo sob medida para a sua rotina e o seu rosto.
+                    </p>
+                  </div>
+                  <span class="font-serif italic text-lg sm:text-xl text-mutedIce/60 shrink-0 select-none">
+                    03
+                  </span>
+                </div>
+
+                <div class="py-6 flex items-start justify-between gap-6">
+                  <div class="space-y-1.5 flex-1 min-w-0">
+                    <h5 class="text-xs sm:text-sm font-bold uppercase tracking-[0.12em] text-ice break-words">
+                      Resultados que aparecem
+                    </h5>
+                    <p class="text-xs sm:text-sm text-mutedIce leading-relaxed max-w-xl">
+                      Clientes relatam mais confiança, mais presença e mais reconhecimento profissional.
+                    </p>
+                  </div>
+                  <span class="font-serif italic text-lg sm:text-xl text-mutedIce/60 shrink-0 select-none">
+                    04
+                  </span>
+                </div>
+              </div>
+            </div>
+
+            <!-- 5 Etapas Numeradas (01 a 05) -->
+            <div class="process-steps-grid pt-2">
+              <div class="process-step-card p-5 rounded-xl bg-obsidian border gold-border-subtle space-y-2">
+                <span class="text-xs font-semibold text-gold">01</span>
+                <h5 class="text-xs font-bold uppercase tracking-[0.06em] text-ice leading-snug">Entrevista estratégica</h5>
+                <p class="text-xs text-mutedIce leading-relaxed">Mapeamos seus objetivos pessoais e profissionais para desenhar um plano de imagem.</p>
+              </div>
+              <div class="process-step-card p-5 rounded-xl bg-obsidian border gold-border-subtle space-y-2">
+                <span class="text-xs font-semibold text-gold">02</span>
+                <h5 class="text-xs font-bold uppercase tracking-[0.06em] text-ice leading-snug">Análise facial de alta performance</h5>
+                <p class="text-xs text-mutedIce leading-relaxed">Estudamos proporções e traços para valorizar o que há de mais marcante em você.</p>
+              </div>
+              <div class="process-step-card p-5 rounded-xl bg-obsidian border gold-border-subtle space-y-2">
+                <span class="text-xs font-semibold text-gold">03</span>
+                <h5 class="text-xs font-bold uppercase tracking-[0.06em] text-ice leading-snug">Sugestão sob medida</h5>
+                <p class="text-xs text-mutedIce leading-relaxed">Cortes, estilos e cuidados que maximizam presença e simplificam a rotina.</p>
+              </div>
+              <div class="process-step-card p-5 rounded-xl bg-obsidian border gold-border-subtle space-y-2">
+                <span class="text-xs font-semibold text-gold">04</span>
+                <h5 class="text-xs font-bold uppercase tracking-[0.06em] text-ice leading-snug">Execução precisa</h5>
+                <p class="text-xs text-mutedIce leading-relaxed">Aplicamos o visagismo no corte e na barba com técnica e perfeição.</p>
+              </div>
+              <div class="process-step-card p-5 rounded-xl bg-obsidian border gold-border-subtle space-y-2">
+                <span class="text-xs font-semibold text-gold">05</span>
+                <h5 class="text-xs font-bold uppercase tracking-[0.06em] text-ice leading-snug">Finalização</h5>
+                <p class="text-xs text-mutedIce leading-relaxed">Ajustes finais e a orientação do especialista para manter o visual forte com o mínimo de esforço.</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- BLOCO 03: 03 · Cuidado -> Estética Facial -->
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start pt-12 border-t gold-border-subtle">
+            <div class="lg:col-span-5 min-w-0 space-y-6">
+              <div class="space-y-3">
+                <p class="font-serif italic text-base sm:text-lg text-gold">03 · Cuidado</p>
+                <h4 class="text-2xl sm:text-3xl font-bold uppercase tracking-[0.06em] text-ice break-words">
+                  Estética Facial
+                </h4>
+                <p class="text-xs sm:text-sm text-mutedIce leading-relaxed">
+                  Protocolos que unem saúde e estilo, devolvendo vitalidade e equilíbrio à pele. Mais que estética: bem-estar em cada sessão.
+                </p>
+                <div class="pt-1">
+                  <a
+                    href="#sec-agendar"
+                    class="inline-flex items-center gap-2 pb-1.5 border-b border-ice/40 hover:border-gold text-xs font-semibold uppercase tracking-[0.18em] text-ice hover:text-gold transition-colors"
+                  >
+                    <span>Agendar</span>
+                    <span aria-hidden="true">→</span>
+                  </a>
+                </div>
+              </div>
+
+              <figure class="space-y-2.5">
+                <div class="photo-card rounded-xl overflow-hidden border gold-border-subtle bg-obsidian aspect-[16/10]">
+                  <img
+                    src="https://i.imgur.com/hFPTfdP.jpeg"
+                    alt="Máscara facial durante tratamento de estética na GOLDENS BARBEARIA"
+                    onerror="this.onerror=null;this.src='https://placehold.co/1200x900/0E0E10/9C8D5C?text=GOLDENS+BARBEARIA+ESTETICA';"
+                    class="photo-placeholder w-full h-full object-cover"
+                  />
+                </div>
+                <figcaption class="text-xs text-mutedIce">
+                  Máscara facial durante tratamento de estética na GOLDENS BARBEARIA
+                </figcaption>
+              </figure>
+            </div>
+
+            <div class="lg:col-span-7 min-w-0 divide-y divide-[#9C8D5C]/25 border-y gold-border-subtle">
+              <div class="py-5 flex items-start justify-between gap-6">
+                <div class="space-y-1 flex-1 min-w-0">
+                  <h5 class="text-xs sm:text-sm font-bold uppercase tracking-[0.12em] text-ice break-words">Terapia Facial</h5>
+                  <p class="text-xs sm:text-sm text-mutedIce leading-relaxed max-w-xl">Revitalização completa para uma pele mais saudável e equilibrada.</p>
+                </div>
+                <span class="font-serif italic text-lg sm:text-xl text-mutedIce/60 shrink-0 select-none">01</span>
+              </div>
+
+              <div class="py-5 flex items-start justify-between gap-6">
+                <div class="space-y-1 flex-1 min-w-0">
+                  <h5 class="text-xs sm:text-sm font-bold uppercase tracking-[0.12em] text-ice break-words">Máscara de Argila</h5>
+                  <p class="text-xs sm:text-sm text-mutedIce leading-relaxed max-w-xl">Purificação e frescor imediato para renovar o visual.</p>
+                </div>
+                <span class="font-serif italic text-lg sm:text-xl text-mutedIce/60 shrink-0 select-none">02</span>
+              </div>
+
+              <div class="py-5 flex items-start justify-between gap-6">
+                <div class="space-y-1 flex-1 min-w-0">
+                  <h5 class="text-xs sm:text-sm font-bold uppercase tracking-[0.12em] text-ice break-words">Limpeza de Pele</h5>
+                  <p class="text-xs sm:text-sm text-mutedIce leading-relaxed max-w-xl">Tratamento profundo de renovação, com cuidado personalizado.</p>
+                </div>
+                <span class="font-serif italic text-lg sm:text-xl text-mutedIce/60 shrink-0 select-none">03</span>
+              </div>
+
+              <div class="py-5 flex items-start justify-between gap-6">
+                <div class="space-y-1 flex-1 min-w-0">
+                  <h5 class="text-xs sm:text-sm font-bold uppercase tracking-[0.12em] text-ice break-words">Máscara Black</h5>
+                  <p class="text-xs sm:text-sm text-mutedIce leading-relaxed max-w-xl">Tecnologia de ponta para uma pele purificada e uniforme.</p>
+                </div>
+                <span class="font-serif italic text-lg sm:text-xl text-mutedIce/60 shrink-0 select-none">04</span>
+              </div>
+
+              <div class="py-5 flex items-start justify-between gap-6">
+                <div class="space-y-1 flex-1 min-w-0">
+                  <h5 class="text-xs sm:text-sm font-bold uppercase tracking-[0.12em] text-ice break-words">Design de Sobrancelha</h5>
+                  <p class="text-xs sm:text-sm text-mutedIce leading-relaxed max-w-xl">Harmonia e naturalidade que valorizam o olhar.</p>
+                </div>
+                <span class="font-serif italic text-lg sm:text-xl text-mutedIce/60 shrink-0 select-none">05</span>
+              </div>
+
+              <div class="py-5 flex items-start justify-between gap-6">
+                <div class="space-y-1 flex-1 min-w-0">
+                  <h5 class="text-xs sm:text-sm font-bold uppercase tracking-[0.12em] text-ice break-words">Revitalização Facial Unidade Jardins</h5>
+                  <p class="text-xs sm:text-sm text-mutedIce leading-relaxed max-w-xl">Protocolo que devolve viço, firmeza e uniformidade à pele.</p>
+                </div>
+                <span class="font-serif italic text-lg sm:text-xl text-mutedIce/60 shrink-0 select-none">06</span>
+              </div>
+
+              <div class="py-5 flex items-start justify-between gap-6">
+                <div class="space-y-1 flex-1 min-w-0">
+                  <h5 class="text-xs sm:text-sm font-bold uppercase tracking-[0.12em] text-ice break-words">Tratamento Anti-idade Unidade Jardins</h5>
+                  <p class="text-xs sm:text-sm text-mutedIce leading-relaxed max-w-xl">Cuidado avançado para suavizar linhas e preservar a pele jovem.</p>
+                </div>
+                <span class="font-serif italic text-lg sm:text-xl text-mutedIce/60 shrink-0 select-none">07</span>
+              </div>
+
+              <div class="py-5 flex items-start justify-between gap-6">
+                <div class="space-y-1 flex-1 min-w-0">
+                  <h5 class="text-xs sm:text-sm font-bold uppercase tracking-[0.12em] text-ice break-words">Tratamento Antiacne Unidade Jardins</h5>
+                  <p class="text-xs sm:text-sm text-mutedIce leading-relaxed max-w-xl">Protocolo para controlar a oleosidade e tratar a acne com resultado visível.</p>
+                </div>
+                <span class="font-serif italic text-lg sm:text-xl text-mutedIce/60 shrink-0 select-none">08</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- BLOCO 04: 04 · Saúde dos fios -> Tratamentos Capilares -->
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start pt-12 border-t gold-border-subtle">
+            <div class="lg:col-span-5 min-w-0 space-y-6">
+              <div class="space-y-3">
+                <p class="font-serif italic text-base sm:text-lg text-gold">04 · Saúde dos fios</p>
+                <h4 class="text-2xl sm:text-3xl font-bold uppercase tracking-[0.06em] text-ice break-words">
+                  Tratamentos Capilares
+                </h4>
+                <p class="text-xs sm:text-sm text-mutedIce leading-relaxed">
+                  Cuidar do cabelo é investir em saúde, confiança e estilo. Cada protocolo revitaliza, fortalece e valoriza a sua melhor versão.
+                </p>
+                <div class="pt-1">
+                  <a
+                    href="#sec-agendar"
+                    class="inline-flex items-center gap-2 pb-1.5 border-b border-ice/40 hover:border-gold text-xs font-semibold uppercase tracking-[0.18em] text-ice hover:text-gold transition-colors"
+                  >
+                    <span>Agendar</span>
+                    <span aria-hidden="true">→</span>
+                  </a>
+                </div>
+              </div>
+
+              <figure class="space-y-2.5">
+                <div class="photo-card rounded-xl overflow-hidden border gold-border-subtle bg-obsidian aspect-[16/10]">
+                  <img
+                    src="https://i.imgur.com/4PJhZKq.jpeg"
+                    alt="Tratamento capilar masculino na GOLDENS BARBEARIA"
+                    onerror="this.onerror=null;this.src='https://placehold.co/1200x900/0E0E10/9C8D5C?text=GOLDENS+BARBEARIA+CAPILAR';"
+                    class="photo-placeholder w-full h-full object-cover"
+                  />
+                </div>
+                <figcaption class="text-xs text-mutedIce">
+                  Tratamento capilar masculino na GOLDENS BARBEARIA
+                </figcaption>
+              </figure>
+            </div>
+
+            <div class="lg:col-span-7 min-w-0 divide-y divide-[#9C8D5C]/25 border-y gold-border-subtle">
+              <div class="py-6 flex items-start justify-between gap-6">
+                <div class="space-y-1.5 flex-1 min-w-0">
+                  <h5 class="text-xs sm:text-sm font-bold uppercase tracking-[0.12em] text-ice break-words">Hidratação Intensiva</h5>
+                  <p class="text-xs sm:text-sm text-mutedIce leading-relaxed max-w-xl">Nutrição profunda que fortalece os fios e devolve o brilho natural.</p>
+                </div>
+                <span class="font-serif italic text-lg sm:text-xl text-mutedIce/60 shrink-0 select-none">01</span>
+              </div>
+
+              <div class="py-6 flex items-start justify-between gap-6">
+                <div class="space-y-1.5 flex-1 min-w-0">
+                  <h5 class="text-xs sm:text-sm font-bold uppercase tracking-[0.12em] text-ice break-words">Disfarce de Grisalhos</h5>
+                  <p class="text-xs sm:text-sm text-mutedIce leading-relaxed max-w-xl">Resultado natural, que valoriza a sua imagem com discrição e estilo.</p>
+                </div>
+                <span class="font-serif italic text-lg sm:text-xl text-mutedIce/60 shrink-0 select-none">02</span>
+              </div>
+
+              <div class="py-6 flex items-start justify-between gap-6">
+                <div class="space-y-1.5 flex-1 min-w-0">
+                  <h5 class="text-xs sm:text-sm font-bold uppercase tracking-[0.12em] text-ice break-words">Botox Capilar</h5>
+                  <p class="text-xs sm:text-sm text-mutedIce leading-relaxed max-w-xl">Revitalização com efeito rejuvenescedor e controle dos fios.</p>
+                </div>
+                <span class="font-serif italic text-lg sm:text-xl text-mutedIce/60 shrink-0 select-none">03</span>
+              </div>
+
+              <div class="py-6 flex items-start justify-between gap-6">
+                <div class="space-y-1.5 flex-1 min-w-0">
+                  <h5 class="text-xs sm:text-sm font-bold uppercase tracking-[0.12em] text-ice break-words">Prótese Capilar · Consulta</h5>
+                  <p class="text-xs sm:text-sm text-mutedIce leading-relaxed max-w-xl">Avaliação especializada e acompanhamento sob consulta para densidade e naturalidade.</p>
+                  <button
+                    type="button"
+                    data-select-service="Prótese Capilar — Consulta"
+                    class="add-to-booking-btn pt-1 inline-flex items-center gap-1.5 text-[11px] uppercase tracking-[0.16em] text-gold hover:text-goldLight transition-colors cursor-pointer"
+                  >
+                    <span>Agendar consulta →</span>
+                  </button>
+                </div>
+                <span class="font-serif italic text-lg sm:text-xl text-mutedIce/60 shrink-0 select-none">04</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- BLOCO 05: 05 · Detalhes -> Depilação -->
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start pt-12 border-t gold-border-subtle">
+            <div class="lg:col-span-5 min-w-0 space-y-6">
+              <div class="space-y-3">
+                <p class="font-serif italic text-base sm:text-lg text-gold">05 · Detalhes</p>
+                <h4 class="text-2xl sm:text-3xl font-bold uppercase tracking-[0.06em] text-ice break-words">
+                  Depilação
+                </h4>
+                <p class="text-xs sm:text-sm text-mutedIce leading-relaxed">
+                  Procedimentos rápidos e precisos, tratados com o mesmo padrão premium: conforto, higiene e acabamento impecável.
+                </p>
+                <div class="pt-1">
+                  <a
+                    href="#sec-agendar"
+                    class="inline-flex items-center gap-2 pb-1.5 border-b border-ice/40 hover:border-gold text-xs font-semibold uppercase tracking-[0.18em] text-ice hover:text-gold transition-colors"
+                  >
+                    <span>Agendar</span>
+                    <span aria-hidden="true">→</span>
+                  </a>
+                </div>
+              </div>
+
+              <figure class="space-y-2.5">
+                <div class="photo-card rounded-xl overflow-hidden border gold-border-subtle bg-obsidian aspect-[16/10]">
+                  <img
+                    src="https://i.imgur.com/6MxA5jV.jpeg"
+                    alt="Sala de atendimento premium da GOLDENS BARBEARIA"
+                    onerror="this.onerror=null;this.src='https://placehold.co/1200x900/0E0E10/9C8D5C?text=GOLDENS+BARBEARIA+DEPILACAO';"
+                    class="photo-placeholder w-full h-full object-cover"
+                  />
+                </div>
+                <figcaption class="text-xs text-mutedIce">
+                  Sala de atendimento premium da GOLDENS BARBEARIA
+                </figcaption>
+              </figure>
+            </div>
+
+            <div class="lg:col-span-7 min-w-0 divide-y divide-[#9C8D5C]/25 border-y gold-border-subtle">
+              <div class="py-6 flex items-start justify-between gap-6">
+                <div class="space-y-1.5 flex-1 min-w-0">
+                  <h5 class="text-xs sm:text-sm font-bold uppercase tracking-[0.12em] text-ice break-words">Depilação de Nariz</h5>
+                  <p class="text-xs sm:text-sm text-mutedIce leading-relaxed max-w-xl">Mais conforto, higiene e bem-estar no dia a dia.</p>
+                </div>
+                <span class="font-serif italic text-lg sm:text-xl text-mutedIce/60 shrink-0 select-none">01</span>
+              </div>
+
+              <div class="py-6 flex items-start justify-between gap-6">
+                <div class="space-y-1.5 flex-1 min-w-0">
+                  <h5 class="text-xs sm:text-sm font-bold uppercase tracking-[0.12em] text-ice break-words">Depilação de Orelha</h5>
+                  <p class="text-xs sm:text-sm text-mutedIce leading-relaxed max-w-xl">Acabamento limpo e preciso, cuidando dos detalhes que fazem diferença.</p>
+                </div>
+                <span class="font-serif italic text-lg sm:text-xl text-mutedIce/60 shrink-0 select-none">02</span>
+              </div>
+
+              <div class="py-6 flex items-start justify-between gap-6">
+                <div class="space-y-1.5 flex-1 min-w-0">
+                  <h5 class="text-xs sm:text-sm font-bold uppercase tracking-[0.12em] text-ice break-words">Depilação Completa (Nariz + Orelha)</h5>
+                  <p class="text-xs sm:text-sm text-mutedIce leading-relaxed max-w-xl">Praticidade e resultado impecável em um único atendimento.</p>
+                </div>
+                <span class="font-serif italic text-lg sm:text-xl text-mutedIce/60 shrink-0 select-none">03</span>
+              </div>
+
+              <div class="py-6 flex items-start justify-between gap-6">
+                <div class="space-y-1.5 flex-1 min-w-0">
+                  <h5 class="text-xs sm:text-sm font-bold uppercase tracking-[0.12em] text-ice break-words">Depilação Corporal à Máquina Unidade Jardins</h5>
+                  <p class="text-xs sm:text-sm text-mutedIce leading-relaxed max-w-xl">Tecnologia para depilação corporal completa, com conforto e resultado duradouro.</p>
+                </div>
+                <span class="font-serif italic text-lg sm:text-xl text-mutedIce/60 shrink-0 select-none">04</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- (03) GALERIA DE FOTOS (9 ESPAÇOS) -->
+      <div id="sec-galeria" class="bg-obsidian border-b gold-border-subtle py-14 sm:py-20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
+          <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+          <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3">
+            <!-- Slot 01: Fachada / Arquitetura Externa (Vertical Esquerda - 2 linhas no desktop) -->
+            <button type="button" data-lightbox-src="https://i.imgur.com/hFPTfdP.jpeg" data-lightbox-caption="Galeria — Espaço 01 (hFPTfdP)" class="lightbox-trigger photo-card col-span-2 md:col-span-1 lg:col-start-1 lg:row-start-1 lg:row-span-2 h-60 sm:h-72 lg:h-full min-h-[280px] rounded-xl overflow-hidden border gold-border-subtle bg-charcoal cursor-pointer">
+              <img src="https://i.imgur.com/hFPTfdP.jpeg" alt="Galeria espaço 01 fachada e arquitetura externa" onerror="this.onerror=null;this.src='https://placehold.co/1200x900/0E0E10/9C8D5C?text=GOLDENS+BARBEARIA';" class="photo-placeholder w-full h-full object-cover" />
+            </button>
+            <!-- Slot 02: Corte Masculino / Técnica -->
+            <button type="button" data-lightbox-src="https://i.imgur.com/DiiTPy2.jpeg" data-lightbox-caption="Galeria — Espaço 02 (DiiTPy2)" class="lightbox-trigger photo-card lg:col-start-2 lg:row-start-1 h-40 sm:h-44 lg:h-48 rounded-xl overflow-hidden border gold-border-subtle bg-charcoal cursor-pointer">
+              <img src="https://i.imgur.com/DiiTPy2.jpeg" alt="Galeria espaço 02 corte masculino e técnica" onerror="this.onerror=null;this.src='https://placehold.co/1200x900/0E0E10/9C8D5C?text=GOLDENS+BARBEARIA';" class="photo-placeholder w-full h-full object-cover" />
+            </button>
+            <!-- Slot 03: Ritual de Barba / Toalha Quente -->
+            <button type="button" data-lightbox-src="https://i.imgur.com/Gz9NvS9.jpeg" data-lightbox-caption="Galeria — Espaço 03 (Gz9NvS9)" class="lightbox-trigger photo-card lg:col-start-3 lg:row-start-1 h-40 sm:h-44 lg:h-48 rounded-xl overflow-hidden border gold-border-subtle bg-charcoal cursor-pointer">
+              <img src="https://i.imgur.com/Gz9NvS9.jpeg" alt="Galeria espaço 03 ritual de barba e toalha quente" onerror="this.onerror=null;this.src='https://placehold.co/1200x900/0E0E10/9C8D5C?text=GOLDENS+BARBEARIA';" class="photo-placeholder w-full h-full object-cover" />
+            </button>
+            <!-- Slot 04: Bancada / Interior -->
+            <button type="button" data-lightbox-src="https://i.imgur.com/4PJhZKq.jpeg" data-lightbox-caption="Galeria — Espaço 04 (4PJhZKq)" class="lightbox-trigger photo-card lg:col-start-4 lg:row-start-1 h-40 sm:h-44 lg:h-48 rounded-xl overflow-hidden border gold-border-subtle bg-charcoal cursor-pointer">
+              <img src="https://i.imgur.com/4PJhZKq.jpeg" alt="Galeria espaço 04 bancada e interior" onerror="this.onerror=null;this.src='https://placehold.co/1200x900/0E0E10/9C8D5C?text=GOLDENS+BARBEARIA';" class="photo-placeholder w-full h-full object-cover" />
+            </button>
+            <!-- Slot 05: Lounge & Espera Amplo (2 colunas no centro do desktop) -->
+            <button type="button" data-lightbox-src="https://i.imgur.com/6MxA5jV.jpeg" data-lightbox-caption="Galeria — Espaço 05 (6MxA5jV)" class="lightbox-trigger photo-card col-span-2 md:col-span-2 lg:col-start-2 lg:col-span-2 lg:row-start-2 h-44 sm:h-48 rounded-xl overflow-hidden border gold-border-subtle bg-charcoal cursor-pointer">
+              <img src="https://i.imgur.com/6MxA5jV.jpeg" alt="Galeria espaço 05 lounge e área de espera" onerror="this.onerror=null;this.src='https://placehold.co/1200x900/0E0E10/9C8D5C?text=GOLDENS+BARBEARIA';" class="photo-placeholder w-full h-full object-cover" />
+            </button>
+            <!-- Slot 06: Cadeiras & Espelhos -->
+            <button type="button" data-lightbox-src="https://i.imgur.com/1CZOBfu.jpeg" data-lightbox-caption="Galeria — Espaço 06 (1CZOBfu)" class="lightbox-trigger photo-card lg:col-start-1 lg:row-start-3 h-40 sm:h-44 lg:h-48 rounded-xl overflow-hidden border gold-border-subtle bg-charcoal cursor-pointer">
+              <img src="https://i.imgur.com/1CZOBfu.jpeg" alt="Galeria espaço 06 cadeiras e espelhos" onerror="this.onerror=null;this.src='https://placehold.co/1200x900/0E0E10/9C8D5C?text=GOLDENS+BARBEARIA';" class="photo-placeholder w-full h-full object-cover" />
+            </button>
+            <!-- Slot 07: Cadeira & Estúdio -->
+            <button type="button" data-lightbox-src="https://i.imgur.com/adeJQRt.jpeg" data-lightbox-caption="Galeria — Espaço 07 (adeJQRt)" class="lightbox-trigger photo-card lg:col-start-2 lg:row-start-3 h-40 sm:h-44 lg:h-48 rounded-xl overflow-hidden border gold-border-subtle bg-charcoal cursor-pointer">
+              <img src="https://i.imgur.com/adeJQRt.jpeg" alt="Galeria espaço 07 atendimento e estúdio" onerror="this.onerror=null;this.src='https://placehold.co/1200x900/0E0E10/9C8D5C?text=GOLDENS+BARBEARIA';" class="photo-placeholder w-full h-full object-cover" />
+            </button>
+            <!-- Slot 08: Estética / Skincare Facial -->
+            <button type="button" data-lightbox-src="https://i.imgur.com/47QwyEv.jpeg" data-lightbox-caption="Galeria — Espaço 08 (47QwyEv)" class="lightbox-trigger photo-card lg:col-start-3 lg:row-start-3 h-40 sm:h-44 lg:h-48 rounded-xl overflow-hidden border gold-border-subtle bg-charcoal cursor-pointer">
+              <img src="https://i.imgur.com/47QwyEv.jpeg" alt="Galeria espaço 08 estética e tratamento facial" onerror="this.onerror=null;this.src='https://placehold.co/1200x900/0E0E10/9C8D5C?text=GOLDENS+BARBEARIA';" class="photo-placeholder w-full h-full object-cover" />
+            </button>
+            <!-- Slot 09: Ring Light / Detalhe Editorial (Vertical Direita - linhas 2 e 3 no desktop) -->
+            <button type="button" data-lightbox-src="https://i.imgur.com/pcMMJ6X.jpeg" data-lightbox-caption="Galeria — Espaço 09 (pcMMJ6X)" class="lightbox-trigger photo-card col-span-2 md:col-span-1 lg:col-start-4 lg:row-start-2 lg:row-span-2 h-60 sm:h-72 lg:h-full min-h-[280px] rounded-xl overflow-hidden border gold-border-subtle bg-charcoal cursor-pointer">
+              <img src="https://i.imgur.com/pcMMJ6X.jpeg" alt="Galeria espaço 09 detalhe e iluminação ring light" onerror="this.onerror=null;this.src='https://placehold.co/1200x900/0E0E10/9C8D5C?text=GOLDENS+BARBEARIA';" class="photo-placeholder w-full h-full object-cover" />
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- AGENDAR (MONTAR RESERVA) -->
+      <div id="sec-agendar" class="bg-charcoal border-b gold-border-subtle py-14 sm:py-20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
+          <div class="max-w-2xl space-y-2">
+            <p class="text-xs uppercase tracking-[0.24em] text-gold">AGENDAMENTO • GOLDENS BARBEARIA</p>
+            <h3 class="font-serif text-3xl sm:text-5xl text-ice">
+              Monte Sua <span class="italic font-normal text-gold">Reserva</span>
+            </h3>
+            <p class="text-xs sm:text-sm text-mutedIce">
+              Escolha os serviços desejados e envie direto para o WhatsApp <strong class="text-gold">+55 (11) 5539-5678</strong>.
+            </p>
+          </div>
+
+          <form id="booking-form" class="grid grid-cols-1 lg:grid-cols-12 gap-8 bg-obsidian p-6 sm:p-8 rounded-2xl border gold-border-subtle">
+            <div class="lg:col-span-7 space-y-6">
+              <div class="space-y-3">
+                <label class="block text-xs uppercase tracking-[0.18em] text-gold font-semibold">1. Serviços</label>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                  <label class="flex items-center justify-between p-4 rounded-xl bg-charcoal border gold-border-subtle cursor-pointer">
+                    <span class="flex items-center gap-3 text-sm text-ice">
+                      <input type="checkbox" name="service" value="Corte Cabelo" data-price="90" class="service-checkbox accent-[#9C8D5C] w-4 h-4" />
+                      <span>Corte Cabelo</span>
+                    </span>
+                    <span class="text-xs font-semibold text-gold">R$ 90,00</span>
+                  </label>
+
+                  <label class="flex items-center justify-between p-4 rounded-xl bg-charcoal border gold-border-subtle cursor-pointer">
+                    <span class="flex items-center gap-3 text-sm text-ice">
+                      <input type="checkbox" name="service" value="Barba" data-price="70" class="service-checkbox accent-[#9C8D5C] w-4 h-4" />
+                      <span>Barba</span>
+                    </span>
+                    <span class="text-xs font-semibold text-gold">R$ 70,00</span>
+                  </label>
+
+                  <label class="flex items-center justify-between p-4 rounded-xl bg-charcoal border gold-border-subtle cursor-pointer">
+                    <span class="flex items-center gap-3 text-sm text-ice">
+                      <input type="checkbox" name="service" value="Combo Cabelo & Barba" data-price="140" class="service-checkbox accent-[#9C8D5C] w-4 h-4" />
+                      <span>Combo Cabelo &amp; Barba</span>
+                    </span>
+                    <span class="text-xs font-semibold text-gold">R$ 140,00</span>
+                  </label>
+
+                  <label class="flex items-center justify-between p-4 rounded-xl bg-charcoal border gold-border-subtle cursor-pointer">
+                    <span class="flex items-center gap-3 text-sm text-ice">
+                      <input type="checkbox" name="service" value="Prótese Capilar" data-price="0" data-consultation="true" class="service-checkbox accent-[#9C8D5C] w-4 h-4" />
+                      <span>Prótese Capilar</span>
+                    </span>
+                    <span class="text-xs font-semibold text-mutedIce">Consulta</span>
+                  </label>
+                </div>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                <div>
+                  <label for="client-name" class="block text-xs uppercase tracking-[0.14em] text-mutedIce mb-1.5">Seu Nome</label>
+                  <input id="client-name" type="text" placeholder="Ex: Rafael" class="w-full px-3.5 py-2.5 rounded-lg bg-charcoal border gold-border-subtle text-sm text-ice focus:outline-none focus:border-gold" />
+                </div>
+                <div>
+                  <label for="preferred-day" class="block text-xs uppercase tracking-[0.14em] text-mutedIce mb-1.5">Dia Preferido</label>
+                  <input id="preferred-day" type="date" class="w-full px-3.5 py-2.5 rounded-lg bg-charcoal border gold-border-subtle text-sm text-ice focus:outline-none focus:border-gold" />
+                </div>
+                <div>
+                  <label for="preferred-period" class="block text-xs uppercase tracking-[0.14em] text-mutedIce mb-1.5">Período</label>
+                  <select id="preferred-period" class="w-full px-3.5 py-2.5 rounded-lg bg-charcoal border gold-border-subtle text-sm text-ice focus:outline-none focus:border-gold">
+                    <option value="Manhã">Manhã</option>
+                    <option value="Tarde">Tarde</option>
+                    <option value="Noite">Noite</option>
+                  </select>
+                </div>
+              </div>
+            </div>
+
+            <div class="lg:col-span-5 flex flex-col justify-between p-6 rounded-xl bg-charcoal border gold-border-subtle space-y-6">
+              <div class="space-y-3">
+                <p class="text-xs uppercase tracking-[0.18em] text-gold font-semibold">Resumo da Reserva</p>
+                <p id="selected-services-summary" class="text-sm text-ice font-medium">Nenhum serviço marcado</p>
+                <div class="pt-3 border-t gold-border-subtle flex items-center justify-between">
+                  <span class="text-xs uppercase tracking-[0.14em] text-mutedIce">Estimativa</span>
+                  <span id="estimated-total" class="font-serif text-2xl font-semibold text-gold">R$ 0,00</span>
+                </div>
+              </div>
+
+              <div class="space-y-3">
+                <button type="submit" class="w-full py-3.5 px-5 rounded-lg bg-gold hover:bg-goldLight text-obsidian font-semibold text-xs uppercase tracking-[0.16em] transition-colors cursor-pointer">
+                  Enviar Reserva no WhatsApp
+                </button>
+                <p id="form-status" class="text-xs text-center text-gold min-h-[1rem]"></p>
+              </div>
+            </div>
+          </form>
+        </div>
+      </div>
+
+      <!-- LOCALIZAÇÃO -->
+      <div id="sec-localizacao" class="bg-obsidian py-14 sm:py-20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div>
+              <p class="text-xs uppercase tracking-[0.24em] text-gold">LOCALIZAÇÃO • GOOGLE MAPS</p>
+              <h3 class="font-serif text-3xl sm:text-4xl text-ice">GOLDENS BARBEARIA</h3>
+            </div>
+            <div class="flex flex-wrap items-center gap-3">
+              <a href="https://maps.app.goo.gl/niq9HfQhNmcgAPxT7" target="_blank" rel="noopener noreferrer" class="px-5 py-2.5 rounded-lg bg-gold text-obsidian hover:bg-goldLight text-xs font-semibold uppercase tracking-[0.15em]">
+                Traçar Rota no Google Maps
+              </a>
+              <button id="copy-maps-link-btn" type="button" class="px-4 py-2.5 rounded-lg border gold-border-subtle text-xs text-ice hover:border-gold hover:text-gold cursor-pointer">
+                Copiar Link
+              </button>
+            </div>
+          </div>
+          <p id="copy-feedback" class="text-xs text-gold min-h-[1rem]"></p>
+          <div class="rounded-2xl overflow-hidden border gold-border-subtle bg-charcoal h-72 sm:h-80">
+            <iframe
+              title="Mapa GOLDENS BARBEARIA"
+              src="https://maps.google.com/maps?q=-23.5673,-46.6689&z=15&output=embed"
+              class="w-full h-full border-0 grayscale contrast-110"
+              loading="lazy"
+              referrerpolicy="no-referrer-when-downgrade"
+            ></iframe>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- =========================================================
+       RODAPÉ COMPLETO GOLDENS BARBEARIA + MARCA D'ÁGUA
+       ========================================================= -->
+  <footer class="bg-[#070708] border-t gold-border-subtle pt-14 pb-8 overflow-hidden">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10">
+        <!-- Marca & Statement -->
+        <div class="lg:col-span-4 space-y-4">
+          <button
+            type="button"
+            data-tab-target="inicio"
+            data-scroll-id=""
+            class="tab-trigger flex flex-col leading-none text-left cursor-pointer"
+          >
+            <span class="font-serif text-2xl font-bold tracking-[0.18em] text-ice">GOLDENS</span>
+            <span class="text-[10px] tracking-[0.35em] uppercase text-gold mt-1">BARBEARIA</span>
+          </button>
+          <p class="text-xs sm:text-sm text-mutedIce leading-relaxed">
+            Muito além de uma barbearia: transformamos minutos de cuidado em confiança e performance para homens que querem mais.
+          </p>
+          <div class="flex items-center gap-3 pt-1">
+            <a
+              href="https://wa.me/551155395678?text=Ol%C3%A1!%20Vim%20pelo%20site%20da%20GOLDENS%20BARBEARIA%20e%20quero%20agendar%20um%20hor%C3%A1rio."
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="WhatsApp +55 (11) 5539-5678"
+              class="inline-flex items-center gap-2 px-3.5 h-9 rounded-lg border gold-border-subtle text-xs text-gold hover:bg-gold hover:text-obsidian whitespace-nowrap transition-colors"
+            >
+              <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z" />
+                <path d="M9.5 8.5c.2-.4.5-.4.8-.4h.6c.2 0 .4.1.5.3l.7 1.6c.1.2.1.4 0 .6l-.4.5c-.1.1-.1.3 0 .5.3.6.9 1.3 1.6 1.8.2.1.4.1.5 0l.5-.4c.2-.1.4-.1.6 0l1.5.7c.2.1.3.3.3.5 0 .4-.2 1-.6 1.2-.4.2-1 .2-1.8 0-1.6-.5-3.6-2.2-4.6-4.1-.4-.8-.3-1.5 0-2z" />
+              </svg>
+              <span>+55 (11) 5539-5678</span>
+            </a>
+            <a
+              href="https://maps.app.goo.gl/niq9HfQhNmcgAPxT7"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Google Maps Goldens Barbearia"
+              class="px-3 h-9 rounded-lg border gold-border-subtle flex items-center justify-center text-xs text-gold hover:bg-gold hover:text-obsidian transition-colors"
+            >
+              GM
+            </a>
+            <a
+              href="tel:+551155395678"
+              aria-label="Telefone Goldens Barbearia"
+              class="px-3 h-9 rounded-lg border gold-border-subtle flex items-center justify-center text-xs text-gold hover:bg-gold hover:text-obsidian transition-colors"
+            >
+              TEL
+            </a>
+          </div>
+        </div>
+
+        <!-- Coluna Serviços -->
+        <div class="lg:col-span-3 space-y-3">
+          <p class="text-xs font-semibold uppercase tracking-[0.18em] text-gold">Serviços</p>
+          <ul class="space-y-2 text-xs text-mutedIce">
+            <li class="text-ice font-medium">Barbearia</li>
+            <li class="pl-3 flex items-center justify-between gap-2">
+              <span>Corte Cabelo</span>
+              <span class="text-gold">R$ 90,00</span>
+            </li>
+            <li class="pl-3 flex items-center justify-between gap-2">
+              <span>Barba</span>
+              <span class="text-gold">R$ 70,00</span>
+            </li>
+            <li class="pl-3 flex items-center justify-between gap-2">
+              <span>Combo Cabelo &amp; Barba</span>
+              <span class="text-gold">R$ 140,00</span>
+            </li>
+            <li class="pt-1 flex items-center justify-between gap-2">
+              <span class="text-ice font-medium">Prótese Capilar</span>
+              <span class="text-mutedIce">Consulta</span>
+            </li>
+          </ul>
+        </div>
+
+        <!-- Coluna Unidades -->
+        <div class="lg:col-span-2 space-y-3">
+          <p class="text-xs font-semibold uppercase tracking-[0.18em] text-gold">Unidades</p>
+          <ul class="space-y-2 text-xs text-mutedIce">
+            <li>
+              <a
+                href="https://maps.app.goo.gl/niq9HfQhNmcgAPxT7"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="hover:text-gold transition-colors"
+              >
+                São Paulo — Jardins
+              </a>
+            </li>
+          </ul>
+        </div>
+
+        <!-- Coluna Contato -->
+        <div class="lg:col-span-3 space-y-3">
+          <p class="text-xs font-semibold uppercase tracking-[0.18em] text-gold">Contato</p>
+          <ul class="space-y-2 text-xs text-mutedIce">
+            <li>
+              <a
+                href="https://wa.me/551155395678?text=Ol%C3%A1!%20Vim%20pelo%20site%20da%20GOLDENS%20BARBEARIA%20e%20quero%20agendar%20um%20hor%C3%A1rio."
+                target="_blank"
+                rel="noopener noreferrer"
+                class="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg border border-gold/40 bg-charcoal text-gold hover:bg-gold hover:text-obsidian transition-colors"
+              >
+                <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z" />
+                  <path d="M9.5 8.5c.2-.4.5-.4.8-.4h.6c.2 0 .4.1.5.3l.7 1.6c.1.2.1.4 0 .6l-.4.5c-.1.1-.1.3 0 .5.3.6.9 1.3 1.6 1.8.2.1.4.1.5 0l.5-.4c.2-.1.4-.1.6 0l1.5.7c.2.1.3.3.3.5 0 .4-.2 1-.6 1.2-.4.2-1 .2-1.8 0-1.6-.5-3.6-2.2-4.6-4.1-.4-.8-.3-1.5 0-2z" />
+                </svg>
+                <span>+55 (11) 5539-5678</span>
+              </a>
+            </li>
+            <li>
+              <a
+                href="mailto:contato@goldensbarbearia.com.br"
+                class="hover:text-gold transition-colors"
+              >
+                contato@goldensbarbearia.com.br
+              </a>
+            </li>
+            <li>
+              <button
+                type="button"
+                data-tab-target="conceito"
+                data-scroll-id="sec-agendar"
+                class="tab-trigger hover:text-gold transition-colors cursor-pointer"
+              >
+                Trabalhe conosco
+              </button>
+            </li>
+            <li>
+              <a
+                href="https://maps.app.goo.gl/niq9HfQhNmcgAPxT7"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="hover:text-gold transition-colors"
+              >
+                Google Maps — Jardins
+              </a>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Copyright -->
+      <div class="pt-6 border-t gold-border-subtle flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-mutedIce">
+        <p>© <span id="current-year">2026</span> Goldens Barbearia. Todos os direitos reservados.</p>
+        <p class="text-gold">São Paulo</p>
+      </div>
+    </div>
+
+    <!-- Marca d'água -->
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 select-none pointer-events-none">
+      <p class="font-serif text-5xl sm:text-7xl lg:text-8xl font-bold tracking-[0.22em] text-ice/[0.05] text-center uppercase leading-none">
+        GOLDENS
+      </p>
+    </div>
+  </footer>
+
+  <!-- =========================================================
+       MODAL LIGHTBOX PARA FOTOS
+       ========================================================= -->
+  <div id="lightbox-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-obsidian/90 backdrop-blur-sm p-4" role="dialog" aria-modal="true" aria-label="Visualização da foto">
+    <div class="relative max-w-4xl w-full rounded-2xl overflow-hidden bg-charcoal border gold-border-subtle">
+      <button id="lightbox-close-btn" type="button" aria-label="Fechar foto" class="absolute top-3 right-3 z-10 w-10 h-10 rounded-full bg-obsidian/80 text-ice hover:text-gold flex items-center justify-center text-lg cursor-pointer">
+        ✕
+      </button>
+      <img id="lightbox-img" src="" alt="Foto ampliada" class="w-full max-h-[75vh] object-contain bg-obsidian" />
+      <p id="lightbox-caption" class="p-4 text-xs sm:text-sm text-ice border-t gold-border-subtle"></p>
+    </div>
+  </div>
+    </div>
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 select-none pointer-events-none">
+      <p class="font-serif text-5xl sm:text-7xl lg:text-8xl font-bold tracking-[0.22em] text-ice/[0.05] text-center uppercase leading-none">
+        GOLDENS
+      </p>
+    </div>
+  </footer>
+
+  <!-- =========================================================
+       JAVASCRIPT: NAVEGAÇÃO POR ABAS + ROLAGEM SUAVE PARA SEÇÃO
+       ========================================================= -->
+  <script>
+    (function () {
+      const WHATSAPP_NUMBER = '551155395678';
+      const MAPS_URL = 'https://maps.app.goo.gl/niq9HfQhNmcgAPxT7';
+
+      // Garante reprodução contínua e fallback caso o vídeo não carregue
+      const conceitoVideo = document.getElementById('conceito-hero-video');
+      if (conceitoVideo) {
+        const sources = Array.from(conceitoVideo.querySelectorAll('source'));
+        let sourceIndex = 0;
+        const handleSourceError = () => {
+          sourceIndex += 1;
+          if (sourceIndex < sources.length) {
+            conceitoVideo.src = sources[sourceIndex].getAttribute('src') || 'video_1.mp4';
+            conceitoVideo.load();
+            conceitoVideo.play().catch(() => {});
+          }
+        };
+        sources.forEach((srcEl) => {
+          srcEl.addEventListener('error', handleSourceError);
+        });
+        conceitoVideo.addEventListener('error', handleSourceError);
+        conceitoVideo.play().catch(() => {});
+      }
+
+      const yearEl = document.getElementById('current-year');
+      if (yearEl) {
+        yearEl.textContent = String(new Date().getFullYear());
+      }
+
+      const screens = document.querySelectorAll('[data-screen]');
+      const navTabBtns = document.querySelectorAll('.tab-btn');
+
+      function openTab(tabName, scrollId) {
+        if (!tabName) return;
+        let found = false;
+        screens.forEach((sec) => {
+          const match = sec.getAttribute('data-screen') === tabName;
+          sec.classList.toggle('hidden', !match);
+          if (match) found = true;
+        });
+        if (!found) {
+          document.getElementById('screen-inicio')?.classList.remove('hidden');
+          tabName = 'inicio';
+        }
+        navTabBtns.forEach((btn) => {
+          const btnTab = btn.getAttribute('data-tab-target');
+          const btnScroll = btn.getAttribute('data-scroll-id') || '';
+          const isActive = scrollId ? (btnTab === tabName && btnScroll === scrollId) : (btnTab === tabName && !btnScroll);
+          btn.classList.toggle('is-active', isActive);
+        });
+
+        if (scrollId) {
+          const targetEl = document.getElementById(scrollId);
+          if (targetEl) {
+            requestAnimationFrame(() => {
+              targetEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            });
+            return;
+          }
+        }
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+
+      const menuBtn = document.getElementById('mobile-menu-btn');
+      const mobileMenu = document.getElementById('mobile-menu');
+      const iconHam = document.getElementById('icon-hamburger');
+      const iconClose = document.getElementById('icon-close');
+
+      function closeMobileMenu() {
+        if (!mobileMenu || !menuBtn || !iconHam || !iconClose) return;
+        mobileMenu.classList.add('hidden');
+        iconHam.classList.remove('hidden');
+        iconClose.classList.add('hidden');
+        menuBtn.setAttribute('aria-expanded', 'false');
+      }
+
+      if (menuBtn && mobileMenu && iconHam && iconClose) {
+        menuBtn.addEventListener('click', () => {
+          const isOpen = !mobileMenu.classList.contains('hidden');
+          mobileMenu.classList.toggle('hidden', isOpen);
+          iconHam.classList.toggle('hidden', !isOpen);
+          iconClose.classList.toggle('hidden', isOpen);
+          menuBtn.setAttribute('aria-expanded', String(!isOpen));
+        });
+      }
+
+      document.querySelectorAll('.tab-trigger').forEach((trigger) => {
+        trigger.addEventListener('click', () => {
+          const target = trigger.getAttribute('data-tab-target');
+          const scrollId = trigger.getAttribute('data-scroll-id') || '';
+          closeMobileMenu();
+          openTab(target, scrollId);
+        });
+      });
+
+      const checkboxes = document.querySelectorAll('.service-checkbox');
+      const summaryEl = document.getElementById('selected-services-summary');
+      const totalEl = document.getElementById('estimated-total');
+
+      function updateBookingSummary() {
+        const checked = Array.from(checkboxes).filter((cb) => cb.checked);
+        if (!summaryEl || !totalEl) return;
+
+        if (checked.length === 0) {
+          summaryEl.textContent = 'Nenhum serviço marcado';
+          totalEl.textContent = 'R$ 0,00';
+          return;
+        }
+
+        const names = checked.map((cb) => cb.value);
+        const total = checked.reduce((acc, cb) => acc + (Number(cb.getAttribute('data-price')) || 0), 0);
+        const hasConsultation = checked.some((cb) => cb.getAttribute('data-consultation') === 'true');
+
+        summaryEl.textContent = names.join(' + ');
+        if (total > 0 && hasConsultation) {
+          totalEl.textContent = `R$ ${total},00 + Consulta`;
+        } else if (total > 0) {
+          totalEl.textContent = `R$ ${total},00`;
+        } else {
+          totalEl.textContent = 'Sob consulta';
+        }
+      }
+
+      checkboxes.forEach((cb) => cb.addEventListener('change', updateBookingSummary));
+
+      document.querySelectorAll('.add-to-booking-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const label = btn.getAttribute('data-select-service') || '';
+          checkboxes.forEach((cb) => {
+            cb.checked = false;
+            if (label.startsWith('Corte Cabelo') && cb.value === 'Corte Cabelo') cb.checked = true;
+            if (label.startsWith('Barba') && cb.value === 'Barba') cb.checked = true;
+            if (label.startsWith('Combo') && cb.value === 'Combo Cabelo & Barba') cb.checked = true;
+            if (label.startsWith('Prótese') && cb.getAttribute('data-consultation') === 'true') cb.checked = true;
+          });
+          updateBookingSummary();
+          openTab('conceito', 'sec-agendar');
+        });
+      });
+
+      const bookingForm = document.getElementById('booking-form');
+      const formStatus = document.getElementById('form-status');
+
+      if (bookingForm) {
+        bookingForm.addEventListener('submit', (event) => {
+          event.preventDefault();
+          try {
+            const checked = Array.from(checkboxes).filter((cb) => cb.checked);
+            if (checked.length === 0) {
+              if (formStatus) formStatus.textContent = 'Selecione ao menos um serviço antes de enviar.';
+              return;
+            }
+
+            const nameInput = document.getElementById('client-name');
+            const dayInput = document.getElementById('preferred-day');
+            const periodSelect = document.getElementById('preferred-period');
+
+            const name = nameInput && nameInput.value.trim() ? nameInput.value.trim() : 'Cliente';
+            const servicesText = checked.map((cb) => cb.value).join(', ');
+            const period = periodSelect ? periodSelect.value : 'A combinar';
+
+            let formattedDate = 'A combinar';
+            if (dayInput && dayInput.value) {
+              const parts = dayInput.value.split('-');
+              if (parts.length === 3) {
+                formattedDate = `${parts[2]}/${parts[1]}/${parts[0]}`;
+              }
+            }
+
+            const message = [
+              `Olá! Vim pelo site da *GOLDENS BARBEARIA* e quero agendar um horário.`,
+              `• Nome: *${name}*`,
+              `• Serviços: *${servicesText}*`,
+              `• Dia: *${formattedDate}*`,
+              `• Período: *${period}*`
+            ].join('\n');
+
+            const waUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
+            if (formStatus) {
+              formStatus.textContent = 'Abrindo WhatsApp com sua reserva pronta...';
+            }
+            window.open(waUrl, '_blank', 'noopener,noreferrer');
+          } catch (err) {
+            if (formStatus) {
+              formStatus.textContent = 'Não foi possível abrir o WhatsApp automaticamente.';
+            }
+          }
+        });
+      }
+
+      const copyBtn = document.getElementById('copy-maps-link-btn');
+      const copyFeedback = document.getElementById('copy-feedback');
+
+      if (copyBtn && copyFeedback) {
+        copyBtn.addEventListener('click', () => {
+          try {
+            const tempInput = document.createElement('input');
+            tempInput.value = MAPS_URL;
+            document.body.appendChild(tempInput);
+            tempInput.select();
+            document.execCommand('copy');
+            document.body.removeChild(tempInput);
+            copyFeedback.textContent = 'Link do Google Maps copiado!';
+          } catch (err) {
+            copyFeedback.textContent = 'Use o botão "Traçar Rota no Google Maps".';
+          }
+          setTimeout(() => {
+            copyFeedback.textContent = '';
+          }, 3000);
+        });
+      }
+
+      const lightboxModal = document.getElementById('lightbox-modal');
+      const lightboxImg = document.getElementById('lightbox-img');
+      const lightboxCaption = document.getElementById('lightbox-caption');
+      const lightboxCloseBtn = document.getElementById('lightbox-close-btn');
+
+      document.querySelectorAll('.lightbox-trigger').forEach((item) => {
+        item.addEventListener('click', () => {
+          if (!lightboxModal || !lightboxImg || !lightboxCaption) return;
+          lightboxImg.src = item.getAttribute('data-lightbox-src') || '';
+          lightboxCaption.textContent = item.getAttribute('data-lightbox-caption') || '';
+          lightboxModal.classList.remove('hidden');
+          lightboxModal.classList.add('flex');
+        });
+      });
+
+      if (lightboxCloseBtn && lightboxModal) {
+        lightboxCloseBtn.addEventListener('click', () => {
+          lightboxModal.classList.add('hidden');
+          lightboxModal.classList.remove('flex');
+        });
+        lightboxModal.addEventListener('click', (e) => {
+          if (e.target === lightboxModal) {
+            lightboxModal.classList.add('hidden');
+            lightboxModal.classList.remove('flex');
+          }
+        });
+      }
+
+      updateBookingSummary();
+    })();
+  </script>
+</body>
+</html>
